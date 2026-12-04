@@ -200,7 +200,6 @@ function generateCategoryHTML(cat) {
     <meta name="description" content="${cat.descAr} ${cat.descEn}" />
     <meta name="keywords" content="${cat.keywords}" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-    <meta name="rating" content="adult" />
     <meta name="geo.region" content="LB" />
     <meta name="geo.placename" content="Beirut, Lebanon" />
     <meta name="theme-color" content="#050101" />

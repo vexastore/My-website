@@ -111,3 +111,11 @@ test('site-wide schema lists the store profiles as sameAs (1.8.1)', async () => 
   }
   assert.ok(!urls.some(u => u.includes('linkedin.com/in/')), 'no personal LinkedIn profile in the entity sameAs');
 });
+
+test('no page declares itself adult-rated for SafeSearch (1.8.2)', async () => {
+  const root = await read('src/layouts/RootDocument.tsx');
+  assert.ok(!/rating:\s*'adult'/.test(root), 'baseMetadata has no rating: adult');
+  assert.ok(!/RTA-5042/.test(root), 'no RTA label either');
+  const script = await read('scripts/generate-static-pages.mjs');
+  assert.ok(!/name="rating"/.test(script), 'legacy static page template has no rating tag');
+});
