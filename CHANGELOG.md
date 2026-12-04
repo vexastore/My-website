@@ -3,6 +3,13 @@
 All notable changes to this project are documented here. The project follows
 [Semantic Versioning](https://semver.org/).
 
+## [1.8.2] - 2026-12-04
+
+### Removed the site-wide adult rating tag
+
+- Live check from Lebanon, signed out: vexatoys.com did not appear for "sex toys in Lebanon" on three pages of results, nor for the queries "vexatoys" and "vexa toys lebanon", although `site:vexatoys.com` showed it indexed. Every page sent `<meta name="rating" content="adult">` (in `baseMetadata.other` since May). Google's explicit-content guidance says SafeSearch filters every page carrying that tag regardless of content and lists the tag on non-explicit pages as a common mistake; none of Secrets Lebanon, Sirrshop, Cumequoi or Hush use it, and they do appear. `src/layouts/RootDocument.tsx` no longer sets it (comment explains why); the unused `scripts/generate-static-pages.mjs` template loses it too. Google classifies explicit pages on its own; the site keeps its 18+ gate. Test in `tests/local-seo-signals.test.mjs`; `SEO_AUDIT_2026-11-09.md` row corrected.
+- Package 1.8.2. `CACHE_VERSION` unchanged: static markup, no cached data.
+
 ## [1.8.1] - 2026-11-26
 
 ### Store profiles in the site-wide schema

@@ -47,7 +47,11 @@ const baseMetadata: Metadata = {
   // Google Merchant Center domain verification (20 Nov 2026). Search Console
   // is verified separately; keep this tag or the Merchant Center claim lapses.
   verification: { google: '2RvVW58INu-IGaDumjtdQXGjxnbO_WF3EGlXpO0URf0' },
-  other: { rating: 'adult' },
+  // No `rating: adult` meta tag (removed 4 Dec 2026, release 1.8.2). Google filters every page that
+  // carries it under SafeSearch regardless of content, and the site-wide tag hid the home page, blog
+  // and policies too: the site was absent even for the query "vexatoys". Google classifies explicit
+  // pages on its own, as it does for every competitor (none of them use the tag). Do not add it back
+  // site-wide; if it is ever wanted, it belongs on explicit product pages only.
 };
 
 export function rootMetadata(locale: StoreLocale): Metadata {
