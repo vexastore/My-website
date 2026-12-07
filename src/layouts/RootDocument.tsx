@@ -47,6 +47,10 @@ const baseMetadata: Metadata = {
   // Google Merchant Center domain verification (20 Nov 2026). Search Console
   // is verified separately; keep this tag or the Merchant Center claim lapses.
   verification: { google: '2RvVW58INu-IGaDumjtdQXGjxnbO_WF3EGlXpO0URf0' },
+  // Trustprofile webshop claim (7 Dec 2026, release 1.8.3): proves ownership of vexatoys.com for the
+  // trustprofile.com listing. Keep it or the claim lapses. `other` is for plain <meta name=...> tags;
+  // never put the adult rating tag here (see the note below).
+  other: { 'tp-claim': 'f793f25be6138a' },
   // No `rating: adult` meta tag (removed 4 Dec 2026, release 1.8.2). Google filters every page that
   // carries it under SafeSearch regardless of content, and the site-wide tag hid the home page, blog
   // and policies too: the site was absent even for the query "vexatoys". Google classifies explicit

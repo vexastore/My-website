@@ -3,6 +3,14 @@
 All notable changes to this project are documented here. The project follows
 [Semantic Versioning](https://semver.org/).
 
+## [1.8.3] - 2026-12-07
+
+### Trustprofile domain claim
+
+- `src/layouts/RootDocument.tsx`: `<meta name="tp-claim" content="f793f25be6138a">` on every page via `baseMetadata.other`, so Trustprofile can confirm the owner claim on vexatoys.com (the claim was started from the account email, so the domain must be verified by tag). Test in `tests/local-seo-signals.test.mjs`.
+- `docs/backlinks-strategy.md`: competitor table corrected from Ahrefs (Secrets Lebanon DR 31 from sister sites, trust profiles, free global directories and adult classified directories; Vexa Toys DR 0.7, mostly link-spam networks plus the COWebs case study), with the revised lesson.
+- Package 1.8.3. `CACHE_VERSION` unchanged.
+
 ## [1.8.2] - 2026-12-04
 
 ### Removed the site-wide adult rating tag

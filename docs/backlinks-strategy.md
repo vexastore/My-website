@@ -22,12 +22,11 @@ confirmed from here.
 | --- | --- | --- |
 | Sirr (sirrshop.com) | Beirut.com feature, 30 Sep 2025, by William Daou: links the website, Instagram, X and Trustpilot. Not marked sponsored. | X account, Trustpilot (4.2, ~28 reviews), Trustprofile webshop listing (Baabda address), Zipchat partner directory (as a customer), StoreCensus and AfterShip auto-lists (Shopify stores only), ScamAdviser page |
 | Cumequoi (cumequoi.com) | Beirut.com feature, 5 Mar 2025, by Tanya Maalouf, plus two Beirut.com posts on X promoting it | Own site only |
-| Secrets Lebanon (secretslebanon.com) | none | Trustpilot, an Academia.edu profile (spam, ignore) |
+| Secrets Lebanon (secretslebanon.com) | Corrected 7 Dec 2026 from Ahrefs: DR 31, 968 linking sites, 36% dofollow. Links from its own sister sites (secretsdubai.net, secretsoman.com), Trustprofile (DR 73), Pinterest, FreeListingAustralia (DR 51), and adult classified or escort directories (massagerepublic DR 72, lovehub DR 71, secrethostess DR 66). The 18 Nov "none" was wrong. | Trustpilot, Trustprofile, Pinterest |
 | Hush (hush-lb.com) | none | Trustpilot (1 review) |
 | adulttoyslb.com, lebanonsextoy.com, adulttoyslebanon.com, snushublb.com, badroomshop.com, loveaffairlb.com, obeysession.com | none found | StoreCensus list of Lebanese adult-products Shopify stores |
 
-Lesson: one real editorial piece on Beirut.com is the single link that
-separates the top two from the rest. Everything else is profiles.
+Lesson (revised 7 Dec 2026): Secrets Lebanon's authority comes from volume, a sister-site network, free global directories and adult classified directories; Sirr and Cumequoi from one Beirut.com feature each. For Vexa Toys: copy the trust profiles and free global directories, pursue Beirut.com and suppliers, and skip the escort and massage directories (they reinforce the explicit classification and sit badly with the brand). Vexa Toys on 7 Dec: Ahrefs DR 0.7, 753 linking sites of which most are link-spam networks (casino and crypto anchors) that scrape domains; one genuine dofollow link, the COWebs case study (DR 4).
 
 ## Identity to use everywhere (copy exactly)
 

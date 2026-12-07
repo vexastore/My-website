@@ -119,3 +119,11 @@ test('no page declares itself adult-rated for SafeSearch (1.8.2)', async () => {
   const script = await read('scripts/generate-static-pages.mjs');
   assert.ok(!/name="rating"/.test(script), 'legacy static page template has no rating tag');
 });
+
+test('the Trustprofile claim tag is present once and the other metas are untouched (1.8.3)', async () => {
+  const root = await read('src/layouts/RootDocument.tsx');
+  const claims = root.match(/'tp-claim': '[0-9a-f]{14}'/g) || [];
+  assert.equal(claims.length, 1, 'exactly one tp-claim entry');
+  assert.ok(root.includes("other: { 'tp-claim': 'f793f25be6138a' }"), 'the Trustprofile code from 7 Dec 2026');
+  assert.ok(!/rating:\s*'adult'/.test(root), 'the other block carries no adult rating');
+});
