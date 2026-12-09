@@ -283,3 +283,24 @@ test('blog consolidation (1.7.5): retired "sex toys in Lebanon" posts redirect t
   // The hub itself is never redirected, or the chain would loop.
   assert.ok(!nextRedirects.some(rule => rule.source === hub || rule.source === `/ar${hub}`));
 });
+
+test('blog cleanup (1.8.4): the three December duplicates redirect to their replacements in both languages', async () => {
+  const moves = [
+    ['/blog/advice/sex-toys-lebanon-buying-guid', '/blog/advice/sex-toys-in-lebanon-guide'],
+    ['/blog/advice/sex-toys-prices-lebanon', '/blog/advice/sex-toy-prices-lebanon'],
+    ['/blog/advice/sex-toys-in-lebanon-certified-quality-safety', '/blog/tips/body-safe-sex-toys-materials-standards'],
+  ];
+  const nextRedirects = await nextConfig.redirects();
+  for (const [from, to] of moves) {
+    for (const prefix of ['', '/ar']) {
+      const source = `${prefix}${from}`;
+      const destination = `${prefix}${to}`;
+      const next = nextRedirects.find(rule => rule.source === source);
+      assert.ok(next && next.permanent && next.destination === destination, `next.config ${source}`);
+      const vercel = vercelJson.redirects.find(rule => rule.source === source);
+      assert.ok(vercel && vercel.statusCode === 301 && vercel.destination === `https://vexatoys.com${destination}`, `vercel.json ${source}`);
+      // No destination is itself redirected, or the chain would loop.
+      assert.ok(!nextRedirects.some(rule => rule.source === destination), `${destination} must not redirect`);
+    }
+  }
+});

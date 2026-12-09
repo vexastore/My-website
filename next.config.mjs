@@ -174,6 +174,39 @@ const nextConfig = {
         destination: '/ar/blog/advice/sex-toys-in-lebanon-guide',
         permanent: true,
       },
+      // 1.8.4 (8 Dec 2026): three December posts published outside the repo duplicated
+      // existing articles and carried the home page's target phrase in their titles;
+      // retired in docs/sql/2026-12-08-blog-december-cleanup.sql.
+      {
+        source: '/blog/advice/sex-toys-lebanon-buying-guid',
+        destination: '/blog/advice/sex-toys-in-lebanon-guide',
+        permanent: true,
+      },
+      {
+        source: '/ar/blog/advice/sex-toys-lebanon-buying-guid',
+        destination: '/ar/blog/advice/sex-toys-in-lebanon-guide',
+        permanent: true,
+      },
+      {
+        source: '/blog/advice/sex-toys-prices-lebanon',
+        destination: '/blog/advice/sex-toy-prices-lebanon',
+        permanent: true,
+      },
+      {
+        source: '/ar/blog/advice/sex-toys-prices-lebanon',
+        destination: '/ar/blog/advice/sex-toy-prices-lebanon',
+        permanent: true,
+      },
+      {
+        source: '/blog/advice/sex-toys-in-lebanon-certified-quality-safety',
+        destination: '/blog/tips/body-safe-sex-toys-materials-standards',
+        permanent: true,
+      },
+      {
+        source: '/ar/blog/advice/sex-toys-in-lebanon-certified-quality-safety',
+        destination: '/ar/blog/tips/body-safe-sex-toys-materials-standards',
+        permanent: true,
+      },
     ];
   },
   async headers() {

@@ -315,6 +315,36 @@
       "source": "/ar/blog/advice/sex-toys-in-lebanon-faq",
       "destination": "https://vexatoys.com/ar/blog/advice/sex-toys-in-lebanon-guide",
       "statusCode": 301
+    },
+    {
+      "source": "/blog/advice/sex-toys-lebanon-buying-guid",
+      "destination": "https://vexatoys.com/blog/advice/sex-toys-in-lebanon-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/ar/blog/advice/sex-toys-lebanon-buying-guid",
+      "destination": "https://vexatoys.com/ar/blog/advice/sex-toys-in-lebanon-guide",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/advice/sex-toys-prices-lebanon",
+      "destination": "https://vexatoys.com/blog/advice/sex-toy-prices-lebanon",
+      "statusCode": 301
+    },
+    {
+      "source": "/ar/blog/advice/sex-toys-prices-lebanon",
+      "destination": "https://vexatoys.com/ar/blog/advice/sex-toy-prices-lebanon",
+      "statusCode": 301
+    },
+    {
+      "source": "/blog/advice/sex-toys-in-lebanon-certified-quality-safety",
+      "destination": "https://vexatoys.com/blog/tips/body-safe-sex-toys-materials-standards",
+      "statusCode": 301
+    },
+    {
+      "source": "/ar/blog/advice/sex-toys-in-lebanon-certified-quality-safety",
+      "destination": "https://vexatoys.com/ar/blog/tips/body-safe-sex-toys-materials-standards",
+      "statusCode": 301
     }
   ],
   "headers": [
