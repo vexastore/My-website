@@ -3,6 +3,14 @@
 All notable changes to this project are documented here. The project follows
 [Semantic Versioning](https://semver.org/).
 
+## [1.8.4] - 2026-12-08
+
+### Blog: the Instagram-seller channel, and three December duplicates retired
+
+- Live check on 8 Dec: the blog had 36 published posts, not the 17 the repository lists. Three were added straight into the `articles` table on 2 and 3 Dec (`sex-toys-lebanon-buying-guid`, `sex-toys-prices-lebanon`, `sex-toys-in-lebanon-certified-quality-safety`): no markdown headings, categories the storefront does not map, two titles starting with the exact phrase the home page targets, and each duplicating a post from 3 or 9 Nov. `docs/sql/2026-12-08-blog-december-cleanup.sql` archives the three and inserts a rewritten body-safe materials guide (`/blog/tips/body-safe-sex-toys-materials-standards`, Tips & Care, both languages, headings, no "certified" claim). `next.config.mjs` and `vercel.json` gain 301s for the six retired URLs; test in `tests/gsc-404-redirects.test.mjs`.
+- `docs/sql/2026-12-08-article-buying-channels-section.sql` adds an "Instagram and Facebook sellers" section to `sex-shop-beirut-vs-online` in both languages and widens its title, excerpt and SEO fields to the three buying channels. The Google AI Overview describes the Lebanese market as Instagram and Facebook pages; the site had no comparison of that channel, and a fourth "where to buy" article would have cannibalised the hub. Guarded by the md5 of the 8 Dec rows.
+- Package 1.8.4. `CACHE_VERSION` unchanged: the articles cache is tag-based and refreshes within five minutes of the SQL.
+
 ## [1.8.3] - 2026-12-07
 
 ### Trustprofile domain claim
