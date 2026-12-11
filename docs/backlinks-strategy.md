@@ -164,6 +164,25 @@ Checked from here. "Link" means a clickable `<a>` to https://vexatoys.com/ on th
 | AtLebanon | atlebanon.com/?post_type=ad_listing&p=6535 | 404; search finds nothing | No | Pending moderation or not published. Check the AtLebanon dashboard |
 | Trustpilot | trustpilot.com/review/vexatoys.com | Removed | No | Case open since 25 Nov |
 
+### Changes since, checked 10 December 2026
+
+| Where | URL | Live | Link to site | Notes |
+| --- | --- | --- | --- | --- |
+| FreeListingAustralia | freelistingaustralia.com/listings/vexatoys | Yes, `index, follow` | Yes, followed (`rel="noopener noreferrer"`, no nofollow) | The 650-character master description plus the six highlight lines, phone `+961 76 730 767`, Beirut. One of the sources in Secrets Lebanon's Ahrefs profile (DR 51). Nothing to fix. The followed link is a paid feature: the pricing pages of the Australian, US and UK sites (same operator) give free listings a nofollow link and every paid tier a followed one; Essential at 3 USD is the cheapest tier with it, the owner bought Featured at 5 USD. Google treats paid followed links as a link scheme; at this scale the risk is negligible and the main competitor carries the same links, but stop at this family |
+| about.me | about.me/vexatoys | Yes | Yes, nofollow, two buttons to `https://vexatoys.com/` | Link fixed. Bio still the old text with the Gmail address and the unspaced phone; owner to paste the master description and drop the email until the info@ forward is tested |
+| Trustprofile | trustprofile.com (listing URL not yet known) | Claim verified 8 Dec via the `tp-claim` tag (release 1.8.3) | To confirm | Owner filling the listing: logo, master description, phone, website |
+
+Master description (same first paragraph on every platform; second paragraph
+where the field allows about 600 characters; the six highlight lines only in a
+separate features area): "Vexa Toys is an online adult store in Lebanon selling
+vibrators, dildos, lubricants, lingerie and couples' toys. Orders ship anywhere
+in Lebanon in plain packaging with no brand on the label, and cash on delivery
+is available. The site is in English and Arabic, with support on WhatsApp." The
+second paragraph lists the categories and the product-page details. Platforms
+that reject adult wording get it without "dildos", "anal toys", "strap-ons"
+and "sex dolls". Name, `https://vexatoys.com/`, `+961 76 730 767` and
+"Beirut, Lebanon" never vary.
+
 ## Tracking
 
 Keep one table (a sheet or this file) with: site, date submitted, status

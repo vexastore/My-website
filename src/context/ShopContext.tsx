@@ -177,6 +177,8 @@ export const ShopProvider: React.FC<{
 
   // The server endpoint reads the current Supabase catalog. Refresh after a
   // tab return, bfcache restore, or window focus so product state is always fresh.
+  // The URL carries only CACHE_VERSION: the CDN caches /api/products by full URL
+  // for five minutes, and a per-request timestamp would defeat that (1.8.5).
   useEffect(() => {
     let cancelled = false;
     let request: AbortController | null = null;
@@ -184,7 +186,7 @@ export const ShopProvider: React.FC<{
       if (typeof document !== 'undefined' && document.visibilityState !== 'visible') return;
       request?.abort();
       request = new AbortController();
-      fetch(`/api/products?_t=${Date.now()}&_v=${CACHE_VERSION}`, { cache: 'no-store', signal: request.signal })
+      fetch(`/api/products?_v=${CACHE_VERSION}`, { signal: request.signal })
         .then(response => { if (!response.ok) throw new Error('Catalog unavailable'); return response.json(); })
         .then((fresh: Product[]) => {
           if (cancelled) return;

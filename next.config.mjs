@@ -214,7 +214,17 @@ const nextConfig = {
       // Only personal or admin responses are forced to `no-store`. Public
       // storefront pages are left to Next.js: the language comes from the URL
       // (`/ar/...`), not a cookie, so they are static/ISR and edge-cached.
-      ...['/checkout/:path*', '/orders/:path*', '/admin/:path*', '/api/:path*'].map((source) => ({
+      // The three public read-only catalog routes (products, articles,
+      // store-settings) set their own `s-maxage` and are excluded: a header
+      // set here overrides the one a route handler sends, and until 1.8.5 this
+      // rule silently made all three uncacheable, so every page load ran the
+      // products function and shipped the full catalog from the origin.
+      ...[
+        '/checkout/:path*',
+        '/orders/:path*',
+        '/admin/:path*',
+        '/api/:path((?!products|articles|store-settings).*)',
+      ].map((source) => ({
         source,
         headers: [
           {
