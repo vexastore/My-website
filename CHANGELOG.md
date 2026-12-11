@@ -3,6 +3,14 @@
 All notable changes to this project are documented here. The project follows
 [Semantic Versioning](https://semver.org/).
 
+## [1.8.5] - 2026-12-11
+
+### Products API cached at the CDN
+
+- `/api/products` answered every full page load with the whole catalog (167 products, about 730 KB) under `no-store`, and the client added a per-request timestamp to the URL, so no cache could ever hold it. Each page view therefore ran the function and sent 730 KB from the origin. The Hobby plan allows 10 GB of origin transfer a month, which is about 14,000 page loads; that is what paused the site in November 2026 and forced the move to Pro. The route now sends `public, s-maxage=300, stale-while-revalidate=600`, the same five-minute window the SEO pages use, and the client fetch carries only `_v=CACHE_VERSION`. The `/api/:path*` rule in `next.config.mjs` `headers()` also had to change: a header set there overrides the one a route handler sends, so it had been forcing `no-store` on every API route, including the `s-maxage` that `/api/articles` and `/api/store-settings` already set. It now excludes those three public read-only routes and keeps orders, reviews and the image proxy on `no-store`. Function runs and origin bytes for the catalog fall to one per five minutes per CDN region; a catalog change published from the admin shows within five minutes, as it already did on the pages. Tests in `tests/products-api-cache.test.mjs` and `tests/cache-version.test.mjs`.
+- `docs/backlinks-strategy.md`: 10 December status (FreeListingAustralia live with a followed link, about.me link fixed, Trustprofile claimed) and the master directory description.
+- Package 1.8.5. `CACHE_VERSION` unchanged: no cached data shape changed.
+
 ## [1.8.4] - 2026-12-08
 
 ### Blog: the Instagram-seller channel, and three December duplicates retired

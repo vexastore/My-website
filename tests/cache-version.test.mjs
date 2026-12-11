@@ -40,7 +40,8 @@ test('nextConfig defines anti-caching headers for HTML and immutable headers for
 
   // Rule 1: No-cache only for personal/admin/API responses. Public storefront
   // pages must NOT be forced to no-store so they can become CDN-cacheable.
-  for (const source of ['/checkout/:path*', '/orders/:path*', '/admin/:path*', '/api/:path*']) {
+  // The API rule excludes the public catalog routes since 1.8.5 (see products-api-cache.test.mjs).
+  for (const source of ['/checkout/:path*', '/orders/:path*', '/admin/:path*', '/api/:path((?!products|articles|store-settings).*)']) {
     const rule = headersList.find(h => h.source === source);
     assert.ok(rule, `missing no-store rule for ${source}`);
     const cacheControlHeader = rule.headers.find(h => h.key === 'Cache-Control');
