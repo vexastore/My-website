@@ -1,0 +1,25 @@
+# Disavow file for vexatoys.com, prepared 15 December 2026
+# Upload at: https://search.google.com/search-console/disavow-links
+# Select the property, choose this file, confirm. Re-upload the whole file
+# whenever a domain is added; each upload replaces the previous one.
+#
+# Why: a paid guest-post package went live on 7 December 2026 on the seven
+# blogs below (author "Buyseolinks", casino and betting blogrolls, exact-match
+# anchors such as "Dildo in lebanon( important)"). Google's December 2026
+# spam update started on 8 December. From 12 December the site stopped
+# appearing for exactly the anchored phrases "dildo in lebanon",
+# "sex toys in lebanon", "sex toys lebanon" and "adult toys in lebanon".
+
+# Paid guest-post network (posts dated 7 December 2026)
+domain:alderwave.co.uk
+domain:avasignaliq.com
+domain:deepfreightbridge.com
+domain:orovistago.com
+domain:orvanesecure.com
+domain:saformago.com
+domain:trueaurexo.com
+
+# Escort directory listing from July 2025, unrelated and worthless
+domain:secrethostess.com
+
+# Do NOT add: about.me, hotfrog.com, linkedin.com, yelleb.com (legitimate profiles)

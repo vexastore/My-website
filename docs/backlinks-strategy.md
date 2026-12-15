@@ -201,6 +201,57 @@ all to the home page (about.me x2, hotfrog, alderwave.co.uk, avasignaliq.com,
 deepfreightbridge.com and others). Release 1.8.6 adds the in-copy link from
 /about to the home page; re-read this table on 12 January 2027.
 
+## Incident: paid links and the 12 December 2026 ranking loss
+
+**What happened.** The owner bought a guest-post package. Seven posts went
+live on 7 December 2026 on one network of blogs (author "Buyseolinks", casino,
+betting, vape and massage content, blogrolls of gambling links):
+alderwave.co.uk, avasignaliq.com, deepfreightbridge.com, orovistago.com,
+orvanesecure.com, saformago.com, trueaurexo.com. Each post carries about nine
+links to `https://vexatoys.com/` with exact-match anchors, the seller's order
+note included: "Dildo in lebanon( important)", "(Sex toys in lebanon)
+important", "Adult toys in lebanon( important)", "Sex toys in beirut",
+"Discreet sex toys Lebanon", "Online sex toys Lebanon", "Sex shop in lebanon",
+"Buy sex toys in Lebanon".
+
+Known post URLs:
+
+- https://alderwave.co.uk/sex-toys-beirut-questions-people-dont-ask/
+- https://avasignaliq.com/vibrator-or-not-dildo-in-lebanon-important/
+- https://deepfreightbridge.com/discreet-packaging-adult-toys-lebanon-disposal-guide/
+- orovistago.com, orvanesecure.com, saformago.com, trueaurexo.com: the post is
+  not on the home page any more; the seller has the URLs.
+
+**Effect.** Google's December 2026 spam update started on 8 December (Search
+Status Dashboard). Search Console, daily: "dildo in lebanon" held position
+2.9 to 4.0 from 4 to 11 December, then 0 impressions from 12 December;
+"sex toys in lebanon" and "sex toys lebanon" the same. Phrases that were not
+anchors kept ranking the whole time ("dildo lebanon" position 4, "sextoys
+lebanon" position 5, "sex shop lebanon" page 1). Live checks on 15 December:
+absent from the top 50 for "dildo in lebanon" and the top 30 for "sex toys in
+lebanon". No manual action, no security issue, pages indexed, robots and
+canonicals correct. Nothing in releases 1.8.5 or 1.8.6 is involved.
+
+**Recovery steps.**
+
+1. Owner asks the seller to delete the seven posts (or every link in them).
+   Keep the order receipt and the URLs.
+2. Owner uploads `docs/disavow-vexatoys-2026-12-15.txt` in Search Console →
+   Disavow links. Re-upload the whole file if more domains turn up under
+   Links → Top linking sites.
+3. No more bought links and no exact-match anchors anywhere, including the
+   owner's own profiles. Anchors from now on: "Vexa Toys" or the bare URL.
+4. Re-check weekly: live results for the four phrases, and Search Console
+   query rows. Expect weeks, not days.
+
+**Seller message (paste as is).**
+
+> Hello, please remove the article and all links to vexatoys.com published on
+> 7 December on alderwave.co.uk, avasignaliq.com, deepfreightbridge.com,
+> orovistago.com, orvanesecure.com, saformago.com and trueaurexo.com, and
+> send me the URL of each post so I can confirm. I do not want them replaced
+> or moved. Thank you.
+
 ## Tracking
 
 Keep one table (a sheet or this file) with: site, date submitted, status
