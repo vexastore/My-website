@@ -3,6 +3,15 @@
 All notable changes to this project are documented here. The project follows
 [Semantic Versioning](https://semver.org/).
 
+## [1.8.6] - 2026-12-15
+
+### Home page consolidation for "sex toys in Lebanon"
+
+- Search Console, 16 November to 13 December: `/about` took 604 of the 607 impressions for "sex toys lebanon" and 242 of 246 for "sex toys in lebanon", at positions 8.8 and 10.1, while the home page ranks at 6.1 for the brand and category queries it does own. The on-page switch shipped in 1.7.4 on 18 November, so the home page has carried the title, H1, intro and footer anchor for under four weeks; this release adds the one internal signal that was still missing. The "Our Story" paragraph on `/about` now links the exact phrase "sex toys in Lebanon" (Arabic: "الألعاب الجنسية في لبنان") to the home page and the five category names in the same sentence to their category pages, so the page that currently holds the ranking passes relevance to the page that should. The same sentence claimed "200+ products from top international brands"; 167 products are published, so the count is gone.
+- Hero H1 on the home and category pages: the two stacked lines had no whitespace between their `<span>` elements, so any text extraction that ignores block layout read "SEX TOYS IN LEBANONDISCREET ADULT TOYS" and "DILDOSIN LEBANON". A trailing space inside the first span, one text node so hydration is unaffected, makes the raw text read correctly. Visually nothing changes.
+- Not a code issue, recorded for the owner: `https://www.vexatoys.com/` still shows 1,110 impressions at position 4.6 in the same window. URL inspection confirms it is "Page with redirect", last crawled 10 December; the 301 to the bare host is correct for every variant tested, and Google is simply slow to retire the old entry.
+- Tests in `tests/homepage-seo-priority.test.mjs`. Package 1.8.6. `CACHE_VERSION` unchanged.
+
 ## [1.8.5] - 2026-12-11
 
 ### Products API cached at the CDN

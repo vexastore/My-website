@@ -86,7 +86,12 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ heading, isHome = fals
             className="font-black uppercase leading-[1.02] tracking-tight text-4xl sm:text-5xl lg:text-6xl"
             aria-label={[heroHeading.primary, heroHeading.secondary].filter(Boolean).join(' ')}
           >
-            <span className="block text-white">{heroHeading.primary}</span>
+            {/*
+              A trailing space inside the first span (one text node, so server and
+              client renders match) makes the raw H1 text read "DILDOS IN LEBANON"
+              rather than "DILDOSIN LEBANON" for any parser that ignores block layout.
+            */}
+            <span className="block text-white">{heroHeading.secondary ? `${heroHeading.primary} ` : heroHeading.primary}</span>
             {heroHeading.secondary ? (
               <span className="block text-vexa-pink">{heroHeading.secondary}</span>
             ) : null}

@@ -183,6 +183,24 @@ that reject adult wording get it without "dildos", "anal toys", "strap-ons"
 and "sex dolls". Name, `https://vexatoys.com/`, `+961 76 730 767` and
 "Beirut, Lebanon" never vary.
 
+### Rankings, checked 15 December 2026 (Search Console, 16 Nov to 13 Dec)
+
+| Query | Clicks | Impressions | Position | Page Google shows |
+|---|---|---|---|---|
+| sex toys lebanon | 75 | 607 | 8.9 | /about (604 of 607) |
+| vexa toys | 55 | 78 | 1.1 | / |
+| sex toys in lebanon | 22 | 246 | 10.1 | /about (242 of 246) |
+| dildo lebanon | 15 | 135 | 6.3 | / |
+| sextoys lebanon | 15 | 107 | 4.6 | / |
+| sex shop lebanon | 11 | 121 | 9.1 | /about |
+| dildo in lebanon | 8 | 211 | 5.3 | / |
+| adult toys in lebanon | 1 | 95 | 2.7 | / (1.1% CTR: snippet problem, not ranking) |
+
+Site: 706 clicks, 5,450 impressions, position 8.3, 147 queries. External links: 13,
+all to the home page (about.me x2, hotfrog, alderwave.co.uk, avasignaliq.com,
+deepfreightbridge.com and others). Release 1.8.6 adds the in-copy link from
+/about to the home page; re-read this table on 12 January 2027.
+
 ## Tracking
 
 Keep one table (a sheet or this file) with: site, date submitted, status
