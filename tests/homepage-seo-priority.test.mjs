@@ -63,3 +63,24 @@ test('about route keeps one primary page heading for sitemap-wide SEO validation
   assert.match(about, /<h1 className="text-3xl/);
   assert.match(about, /<\/h1>/);
 });
+
+test('about story passes "sex toys in Lebanon" to the home page and makes no product-count claim', async () => {
+  const about = await read('src/components/About.tsx');
+
+  // Exact-phrase anchors to the home page in both languages, inside the story copy.
+  assert.match(about, /<a href=\{localizeHref\('\/'\)\} className=\{storyLink\}>sex toys in Lebanon<\/a>/);
+  assert.match(about, /<a href=\{localizeHref\('\/'\)\} className=\{storyLink\}>الألعاب الجنسية في لبنان<\/a>/);
+  // Category names link to their own pages.
+  for (const slug of ['vibrators', 'dildos', 'lingerie', 'bdsm', 'male-toys']) {
+    assert.match(about, new RegExp(`localizeHref\\('/${slug}'\\)`), slug);
+  }
+  // 167 products are published; "200+" was false and counts are not claimed anywhere on the site.
+  assert.doesNotMatch(about, /200\+|أكثر من 200|top international brands/);
+});
+
+test('hero H1 keeps a space between its two lines in the raw text', async () => {
+  const hero = await read('src/components/HeroSection.tsx');
+
+  // Without it, text extraction reads "DILDOSIN LEBANON" / "LEBANONDISCREET ADULT TOYS".
+  assert.match(hero, /<span className="block text-white">\{heroHeading\.secondary \? `\$\{heroHeading\.primary\} ` : heroHeading\.primary\}<\/span>/);
+});

@@ -5,6 +5,10 @@ import { ShieldCheck, Truck, Lock, Star, Heart, Package, Zap, CheckCircle2 } fro
 export const About: React.FC = () => {
   const { language, localizeHref } = useShop();
   const isArabic = language === 'ar';
+  // Contextual links in the story copy. The exact phrase "sex toys in Lebanon"
+  // links to the home page, which owns that query (1.7.4); category names link
+  // to their category pages. /about must pass relevance on, not keep it.
+  const storyLink = 'font-semibold text-white underline decoration-vexa-pink/60 underline-offset-4 transition hover:text-vexa-pink';
 
   const features = [
     {
@@ -136,7 +140,14 @@ export const About: React.FC = () => {
                   نحن نؤمن أن كل شخص يستحق الوصول إلى منتجات زوجية فاخرة وآمنة طبياً دون الخوف من الحكم أو الإحراج. لذلك نضمن أن كل طلب يصل في كرتون مغلق عادي، ودفع عند الاستلام، وخدمة دعم سرية.
                 </p>
                 <p>
-                  من بيروت إلى طرابلس، من صيدا إلى زحلة, نوصل لكل لبنان. مجموعتنا تشمل أكثر من 200 منتج من أفضل الماركات العالمية، بما في ذلك الهزازات، الديلدو، اللانجري، منتجات BDSM، الألعاب الرجالية، وأكثر.
+                  من بيروت إلى طرابلس، من صيدا إلى زحلة، نوصل لكل لبنان. تشكيلتنا الكاملة من{' '}
+                  <a href={localizeHref('/')} className={storyLink}>الألعاب الجنسية في لبنان</a>
+                  {' '}على الصفحة الرئيسية:{' '}
+                  <a href={localizeHref('/vibrators')} className={storyLink}>الهزازات</a>،{' '}
+                  <a href={localizeHref('/dildos')} className={storyLink}>الديلدو</a>،{' '}
+                  <a href={localizeHref('/lingerie')} className={storyLink}>اللانجري</a>،{' '}
+                  <a href={localizeHref('/bdsm')} className={storyLink}>منتجات BDSM</a>،{' '}
+                  <a href={localizeHref('/male-toys')} className={storyLink}>الألعاب الرجالية</a>، وأكثر.
                 </p>
               </>
             ) : (
@@ -148,7 +159,14 @@ export const About: React.FC = () => {
                   We believe everyone deserves access to premium, body-safe adult products without fear of judgment or embarrassment. That's why we guarantee every order arrives in a plain sealed box, with cash on delivery, and a confidential support service.
                 </p>
                 <p>
-                  From Beirut to Tripoli, from Sidon to Zahle, we deliver across all of Lebanon. Our collection includes 200+ products from top international brands: vibrators, dildos, lingerie, BDSM gear, male toys, and much more.
+                  From Beirut to Tripoli, from Sidon to Zahle, we deliver across all of Lebanon. Our full range of{' '}
+                  <a href={localizeHref('/')} className={storyLink}>sex toys in Lebanon</a>
+                  {' '}is on the home page:{' '}
+                  <a href={localizeHref('/vibrators')} className={storyLink}>vibrators</a>,{' '}
+                  <a href={localizeHref('/dildos')} className={storyLink}>dildos</a>,{' '}
+                  <a href={localizeHref('/lingerie')} className={storyLink}>lingerie</a>,{' '}
+                  <a href={localizeHref('/bdsm')} className={storyLink}>BDSM gear</a>,{' '}
+                  <a href={localizeHref('/male-toys')} className={storyLink}>male toys</a> and more.
                 </p>
               </>
             )}
