@@ -3,6 +3,7 @@ import React, { lazy, Suspense } from 'react';
 import { ShopProvider } from '../context/ShopContext';
 import { Navbar } from './Navbar';
 import { OpenInBrowserBanner } from './OpenInBrowserBanner';
+import { ChristmasPromoBar } from './ChristmasPromoBar';
 import { SiteFooter } from './SiteFooter';
 import type { StoreLocale } from '@/lib/storeLocaleShared';
 
@@ -27,6 +28,7 @@ export function SiteFrame({ initialLocale = 'en', children }: SiteFrameProps) {
     <ShopProvider initialLocale={initialLocale} initialCategory="" initialView="shop">
       <div className="flex min-h-screen flex-col bg-vexa-ink font-sans text-white" dir={initialLocale === 'ar' ? 'rtl' : 'ltr'}>
         <OpenInBrowserBanner />
+        <ChristmasPromoBar />
         <Navbar />
         <Suspense fallback={null}><FloatingWhatsApp /></Suspense>
         <Suspense fallback={null}><VexaToast /></Suspense>

@@ -3,6 +3,7 @@ import React, { lazy, Suspense, useEffect } from 'react';
 import { ShopProvider, useShop } from './context/ShopContext';
 import { Navbar } from './components/Navbar';
 import { OpenInBrowserBanner } from './components/OpenInBrowserBanner';
+import { ChristmasPromoBar } from './components/ChristmasPromoBar';
 import { SiteFooter } from './components/SiteFooter';
 
 import { ProductList } from './components/ProductList';
@@ -75,6 +76,7 @@ export const AppContent: React.FC<{ seoContent?: React.ReactNode }> = ({ seoCont
   return (
     <div className="min-h-screen bg-vexa-ink text-white flex flex-col font-sans" dir={isArabic ? 'rtl' : 'ltr'}>
       <OpenInBrowserBanner />
+      <ChristmasPromoBar />
       <Navbar />
       <Suspense fallback={null}><FloatingWhatsApp /></Suspense>
       <Suspense fallback={null}><VexaToast /></Suspense>
