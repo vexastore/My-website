@@ -109,8 +109,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, priority }) =
   const isLowStock = !isOutOfStock && product.stock <= 3;
   const hasReviews = product.reviewsCount > 0 && product.rating > 0;
 
+  // Compare-at price from the catalog: shown struck through with the discount
+  // percentage, exactly as on the product page. Never invented.
+  const wasPrice = product.compareAtPrice && product.compareAtPrice > product.price ? product.compareAtPrice : null;
+  const discountPercent = wasPrice ? Math.round((1 - product.price / wasPrice) * 100) : 0;
+  const showDiscount = !!wasPrice && discountPercent > 0;
+
   // Badges only reflect real catalog data: stock level and the "new" flag.
-  // No invented "best seller" or discount labels.
+  // No invented "best seller" labels.
   const getBadge = () => {
     if (isOutOfStock) {
       return (
@@ -179,6 +185,11 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, priority }) =
 
         {/* Product Image Box */}
         <div className="relative aspect-square w-full overflow-hidden rounded-xl bg-vexa-raised flex items-center justify-center mb-3">
+          {showDiscount && !isOutOfStock && (
+            <span className="absolute start-2 top-2 z-10 rounded-full bg-[#e11d48] px-2 py-0.5 text-[11px] font-black tracking-wide text-white shadow-md">
+              <bdi>-{discountPercent}%</bdi>
+            </span>
+          )}
           {!imgError ? (
             <img
               key={imgKey}
@@ -217,9 +228,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, priority }) =
           {isArabic ? product.name : product.nameEn}
         </h3>
 
-        {/* Pricing: the real price only, no invented "was" price */}
-        <div className="mt-1 flex items-baseline gap-2">
-          <span className="text-sm font-extrabold text-white">${product.price.toFixed(2)}</span>
+        {/* Pricing: current price, plus the catalog compare-at price struck through when it is higher */}
+        <div className="mt-1 flex flex-wrap items-baseline gap-x-2 gap-y-0.5">
+          <span className={`text-sm font-extrabold ${showDiscount ? 'text-vexa-pink' : 'text-white'}`}>${product.price.toFixed(2)}</span>
+          {showDiscount && (
+            <span className="text-xs font-semibold text-stone-500 line-through" aria-label={isArabic ? `السعر قبل الخصم ${wasPrice!.toFixed(2)} دولار` : `Was ${wasPrice!.toFixed(2)}`}>
+              ${wasPrice!.toFixed(2)}
+            </span>
+          )}
         </div>
 
         {/* Rating only when real reviews exist; otherwise a true shopping assurance instead of empty stars */}
