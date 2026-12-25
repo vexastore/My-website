@@ -1,4 +1,6 @@
 import React, { useState } from 'react';
+import ProductThumb from './ProductThumb';
+import { SMALL_THUMB } from '@/lib/imageVariants';
   import { useShop } from '../context/ShopContext';
   import {
     Package, Clock, Truck, CheckCircle, XCircle,
@@ -113,7 +115,7 @@ import React, { useState } from 'react';
                       {/* Large product image */}
                       <div className="h-24 w-24 sm:h-28 sm:w-28 rounded-xl overflow-hidden flex-shrink-0 border border-white/10 bg-white/5">
                         {item.product.image
-                          ? <img src={item.product.image} alt={item.product.name}
+                          ? <ProductThumb src={item.product.image} size={SMALL_THUMB} alt={item.product.name}
                               className="h-full w-full object-cover" loading="eager" />
                           : <div className="h-full w-full bg-gradient-to-br from-purple-700 to-rose-700 flex items-center justify-center text-white text-xl font-black">V</div>
                         }

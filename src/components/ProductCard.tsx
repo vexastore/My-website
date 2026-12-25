@@ -4,6 +4,7 @@ import { useShop } from '../context/ShopContext';
 import { localizePath } from '@/lib/localePath';
 import { canonicalProductPath } from '@/lib/productSeo';
 import { Star, Heart, ShoppingBag } from 'lucide-react';
+import { CARD_THUMB, thumbUrl } from '@/lib/imageVariants';
 
 interface ProductCardProps {
   product: Product;
@@ -16,6 +17,8 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, priority }) =
 
   const [imgKey, setImgKey] = useState(0);
   const [imgError, setImgError] = useState(false);
+  // Cards load the 480 px variant; if it cannot be produced the original is used at once.
+  const [useOriginal, setUseOriginal] = useState(false);
   const [isWishlisted, setIsWishlisted] = useState(false);
   const [isAdded, setIsAdded] = useState(false);
   const retryCountRef = useRef(0);
@@ -28,12 +31,14 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, priority }) =
     ? product.images[0]
     : '';
   const imgSrc = primaryImage || `/api/img/${product.id}`;
+  const cardSrc = useOriginal ? imgSrc : thumbUrl(imgSrc, CARD_THUMB);
 
   useEffect(() => {
     if (product.image && product.image.length > 5) {
       retryCountRef.current = 0;
       if (retryTimerRef.current) clearTimeout(retryTimerRef.current);
       setImgError(false);
+      setUseOriginal(false);
     }
   }, [product.image]);
 
@@ -194,7 +199,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, priority }) =
             <img
               key={imgKey}
               ref={imgRef}
-              src={imgSrc}
+              src={cardSrc}
               alt={(isArabic ? product.imageAltsAr?.[0] : product.imageAltsEn?.[0]) || (isArabic ? product.name : (product.nameEn || product.name))}
               className={`h-full w-full object-cover transition-transform duration-500 group-hover:scale-105 ${
                 isOutOfStock ? 'grayscale opacity-40' : ''
@@ -202,6 +207,7 @@ export const ProductCard: React.FC<ProductCardProps> = ({ product, priority }) =
               loading={priority ? 'eager' : 'lazy'}
               decoding="async"
               onError={() => {
+                if (!useOriginal && cardSrc !== imgSrc) { setUseOriginal(true); return; }
                 const count = retryCountRef.current;
                 if (count < 2) {
                   retryCountRef.current = count + 1;

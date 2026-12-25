@@ -9,6 +9,8 @@ import { generateProductJsonLd } from '@/lib/productSchema';
 import { careTips, extractSpecs, productFaqs } from '@/lib/productContent';
 import { ProductReviews } from './ProductReviews';
 import { ProductCard } from './ProductCard';
+import ProductThumb from './ProductThumb';
+import { SMALL_THUMB } from '@/lib/imageVariants';
 import { selectedUnitPrice } from '../utils/pricing';
 import {
   Star, ShoppingCart, Zap, ChevronLeft, ChevronRight, ArrowLeft, ArrowRight,
@@ -229,7 +231,7 @@ const ProductPageContent: React.FC<{ product: Product }> = ({ product }) => {
               {images.map((img, i) => (
                 <button key={i} onClick={() => setImgIdx(i)} aria-label={`${isArabic ? 'عرض صورة' : 'Show image'} ${i + 1}`}
                   className={`h-16 w-16 shrink-0 overflow-hidden rounded-xl border-2 transition ${i === imgIdx ? 'border-vexa-pink' : 'border-white/10 opacity-60 hover:opacity-100'}`}>
-                  <img src={img} alt="" width={64} height={64} className="h-full w-full object-cover" loading="lazy" />
+                  <ProductThumb src={img} size={SMALL_THUMB} alt="" width={64} height={64} className="h-full w-full object-cover" loading="lazy" />
                 </button>
               ))}
             </div>

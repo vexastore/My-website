@@ -44,7 +44,10 @@ test('product cards show only real stock, newness and price signals', async () =
   assert.doesNotMatch(card, /Best Seller/);
   assert.doesNotMatch(card, /-20%/);
   assert.doesNotMatch(card, /price \* 1\.25/);
-  assert.doesNotMatch(card, /line-through/);
+  // A struck-through price is allowed only for a real compare-at price from the catalog (release 1.8.7 discount display).
+  assert.match(card, /compareAtPrice > product\.price \? product\.compareAtPrice : null/);
+  assert.match(card, /showDiscount && \([\s\S]*line-through/);
+  assert.doesNotMatch(card, /line-through[\s\S]{0,200}\$\{\(product\.price/);
   assert.match(card, /product\.isNew/);
   assert.match(card, /Only \$\{product\.stock\} left/);
 });
