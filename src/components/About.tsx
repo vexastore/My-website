@@ -149,6 +149,10 @@ export const About: React.FC = () => {
                   <a href={localizeHref('/bdsm')} className={storyLink}>منتجات BDSM</a>،{' '}
                   <a href={localizeHref('/male-toys')} className={storyLink}>الألعاب الرجالية</a>، وأكثر.
                 </p>
+                <p>
+                  الفريق نفسه يدير أيضاً{' '}
+                  <a href="https://sextoysinlebanon.com/" className={storyLink}>متجرنا في بيروت مع الدفع عند الاستلام في كل لبنان</a>، Sex Toys in Lebanon.
+                </p>
               </>
             ) : (
               <>
@@ -167,6 +171,10 @@ export const About: React.FC = () => {
                   <a href={localizeHref('/lingerie')} className={storyLink}>lingerie</a>,{' '}
                   <a href={localizeHref('/bdsm')} className={storyLink}>BDSM gear</a>,{' '}
                   <a href={localizeHref('/male-toys')} className={storyLink}>male toys</a> and more.
+                </p>
+                <p>
+                  The same team also runs{' '}
+                  <a href="https://sextoysinlebanon.com/" className={storyLink}>our Beirut store with cash on delivery across Lebanon</a>, Sex Toys in Lebanon.
                 </p>
               </>
             )}
