@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server';
-import { fetchPublishedProducts } from '@/lib/fetchProducts';
+import { fetchProductsServer } from '@/lib/fetchProducts';
 
 // Every full page load calls this route for the whole catalog (about 730 KB).
 // Until 1.8.5 it was served with no-store, so each call ran the function and
@@ -9,12 +9,15 @@ import { fetchPublishedProducts } from '@/lib/fetchProducts';
 // refreshes in the background. Vercel strips s-maxage before the browser sees
 // the header, so the browser itself still asks the CDN every time.
 // `force-dynamic` keeps the route out of the static build; the function only
-// runs on a CDN miss.
+// runs on a CDN miss. Since 1.8.7 a miss reads the catalog through the same
+// shared five-minute data cache as the pages (fetchProductsServer), so the
+// CDN regions together cost one Supabase read per five minutes instead of one
+// read per region per miss; that read was most of the plan's uncached egress.
 export const dynamic = 'force-dynamic';
 const PRODUCTS_CACHE_CONTROL = 'public, s-maxage=300, stale-while-revalidate=600';
 export async function GET() {
   try {
-    const products = await fetchPublishedProducts();
+    const products = await fetchProductsServer();
     return NextResponse.json(products, {
       headers: { 'Cache-Control': PRODUCTS_CACHE_CONTROL },
     });

@@ -3,6 +3,8 @@ import React, { useEffect, useId, useRef, useState } from 'react';
 import { useShop } from '../context/ShopContext';
 import { CustomerInfo, Order } from '../types';
 import { selectedUnitPrice } from '../utils/pricing';
+import ProductThumb from './ProductThumb';
+import { SMALL_THUMB } from '@/lib/imageVariants';
 import { Trash2, Plus, Minus, ShoppingBag, Truck, CheckCircle2, ArrowRight, Zap, ChevronDown, Check } from 'lucide-react';
 import { orderWhatsAppUrl } from '../utils/whatsapp';
 import { MIN_ORDER_ADDRESS_LENGTH } from '@/lib/orderValidation';
@@ -339,7 +341,7 @@ export const Checkout: React.FC = () => {
               <div key={i} className="flex items-center gap-3">
                 <div className="h-14 w-14 rounded-xl overflow-hidden bg-white/5 flex-shrink-0 border border-white/10">
                   {item.product.image
-                    ? <img src={item.product.image} alt={item.product.name} className="h-full w-full object-cover" />
+                    ? <ProductThumb src={item.product.image} size={SMALL_THUMB} alt={item.product.name} className="h-full w-full object-cover" />
                     : <div className="h-full w-full bg-gradient-to-br from-purple-600 to-rose-600 flex items-center justify-center text-white text-xs font-black">V</div>
                   }
                 </div>
@@ -426,7 +428,7 @@ export const Checkout: React.FC = () => {
                 <div key={item.product.id + JSON.stringify(item.selectedVariant)} className="py-4 flex items-center gap-4 first:pt-0">
                   <div className="h-16 w-16 sm:h-20 sm:w-20 rounded-lg overflow-hidden bg-white/5 border border-white/10 flex-shrink-0">
                     {item.product.image
-                      ? <img src={item.product.image} alt={item.product.name} className="h-full w-full object-cover" />
+                      ? <ProductThumb src={item.product.image} size={SMALL_THUMB} alt={item.product.name} className="h-full w-full object-cover" />
                       : <div className="h-full w-full bg-gradient-to-br from-purple-600 to-rose-600 flex items-center justify-center text-white font-black text-sm">V</div>
                     }
                   </div>

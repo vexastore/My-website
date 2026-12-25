@@ -3,6 +3,8 @@ import React from 'react';
 import { useShop } from '../context/ShopContext';
 import { productMatchesCategory } from '../data/categories';
 import { ArrowLeft, ArrowRight, ChevronLeft, ChevronRight } from 'lucide-react';
+import ProductThumb from './ProductThumb';
+import { CARD_THUMB } from '@/lib/imageVariants';
 
 /**
  * Homepage category discovery. Every card is a real link to the category route
@@ -67,8 +69,9 @@ export const CategoryShowcase: React.FC = () => {
               >
                 <div className="relative aspect-[4/3] w-full overflow-hidden bg-vexa-raised">
                   {image ? (
-                    <img
+                    <ProductThumb
                       src={image}
+                      size={CARD_THUMB}
                       alt={isArabic ? `${label} في لبنان` : `${label} in Lebanon`}
                       width={640}
                       height={480}

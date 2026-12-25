@@ -3,6 +3,8 @@ import { useShop } from '../context/ShopContext';
 import { Order } from '../types';
 import { selectedUnitPrice } from '../utils/pricing';
 import { CATEGORIES } from '../data/categories';
+import ProductThumb from './ProductThumb';
+import { SMALL_THUMB } from '@/lib/imageVariants';
 import {
   ShoppingBag,
   Search,
@@ -508,7 +510,7 @@ export const Navbar: React.FC = () => {
                         {order.items.map((item, i) => (
                           <div key={i} className="flex items-center gap-3">
                             {item.product.image && (
-                              <img src={item.product.image} alt=""
+                              <ProductThumb src={item.product.image} size={SMALL_THUMB} alt=""
                                 className="h-10 w-10 rounded-xl object-cover flex-shrink-0 bg-white/10" />
                             )}
                             <div className="flex-1 min-w-0">
