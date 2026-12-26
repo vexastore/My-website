@@ -35,10 +35,21 @@ export const SLUG_REMAPS: Record<string, string> = {
     'metal-chastity-cage-3-ring-sizes',
   'remote-contro-dildo-wearable-prostate-massager-purple-silico':
     'remote-control-wearable-prostate-massager-purple-silicone',
-  'silicone-anal-plug-lebanon-smooth-beaded-plug-set':
-    '3-piece-anal-plug-set-s-m-l-anal-plugs-in-lebanon',
   'cock-ring-set-in-lebanon-4-piece-textured-silicone-enhanceme':
     'textured-silicone-couples-enhancement-sleeve-with-beaded-des',
+  // 1.8.8: renamed products still reported as 404 by Search Console on 26 Dec 2026.
+  'silicone-anal-plug-lebanon-smooth-beaded-plug-set':
+    'silicone-anal-plug-set-smooth-and-beaded-design',
+  '3-piece-anal-plug-set-s-m-l-anal-plugs-in-lebanon':
+    '3-piece-anal-plug-set',
+  'coocfan-realistic-giant-dildo-in-lebanon-dual-layer-silicone':
+    'coocfan-dildo-lebanon-19-5cm',
+  'lip-style-clitoral-suction-licking-vibrating-stimulator':
+    'lip-style-clitoral-stimulator-vibrator',
+  '2026-realistic-thrusting-silicone-vibrator-multi-speed-10-mo':
+    '2026-upgraded-realistic-dildo-thrusting-intimate',
+  'stainless-steel-butt-plug-set-waterproof-metal-plug-with-pul':
+    'stainless-steel-anal-plug-waterproof-metal-butt-plug-with-er',
 };
 
 const TITLE_MAX_LENGTH = 60;

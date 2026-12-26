@@ -245,8 +245,9 @@ test('vercel.json defines permanent 301 redirects for all reported GSC routes an
       expectedDest: 'https://vexatoys.com/dildos/strap-on-harness-kit-with-silicone-dildo',
     },
     {
+      // 1.8.8: the earlier target was itself retired, so the rule chained into a 404.
       source: '/sex-toys/silicone-anal-plug-lebanon-smooth-beaded-plug-set',
-      expectedDest: 'https://vexatoys.com/sex-toys/3-piece-anal-plug-set-s-m-l-anal-plugs-in-lebanon',
+      expectedDest: 'https://vexatoys.com/sex-toys/silicone-anal-plug-set-smooth-and-beaded-design',
     },
     {
       source: '/sex-toys/dolphin-suction-vibrator-in-lebanon-rechargeable-clitoral-st',
@@ -302,5 +303,63 @@ test('blog cleanup (1.8.4): the three December duplicates redirect to their repl
       // No destination is itself redirected, or the chain would loop.
       assert.ok(!nextRedirects.some(rule => rule.source === destination), `${destination} must not redirect`);
     }
+  }
+});
+
+test("1.8.8: the 404 and crawled-not-indexed URLs from the 26 Dec 2026 Pages report redirect in one hop", async () => {
+  const moves = [
+    ["/sex-toys/silicone-anal-plug-lebanon-smooth-beaded-plug-set", "/sex-toys/silicone-anal-plug-set-smooth-and-beaded-design"],
+    ["/sex-toys/3-piece-anal-plug-set-s-m-l-anal-plugs-in-lebanon", "/anal-toys/3-piece-anal-plug-set"],
+    ["/dildos/coocfan-realistic-giant-dildo-in-lebanon-dual-layer-silicone", "/sex-toys/coocfan-dildo-lebanon-19-5cm"],
+    ["/sex-toys/coocfan-realistic-giant-dildo-in-lebanon-dual-layer-silicone", "/sex-toys/coocfan-dildo-lebanon-19-5cm"],
+    ["/sex-toys/lip-style-clitoral-suction-licking-vibrating-stimulator", "/sex-toys/lip-style-clitoral-stimulator-vibrator"],
+    ["/sex-toys/2026-realistic-thrusting-silicone-vibrator-multi-speed-10-mo", "/sex-toys/2026-upgraded-realistic-dildo-thrusting-intimate"],
+    ["/sex-toys/stainless-steel-butt-plug-set-waterproof-metal-plug-with-pul", "/sex-toys/stainless-steel-anal-plug-waterproof-metal-butt-plug-with-er"],
+    ["/sex-toys/2-in-1-thrusting-dildo-vibrator-dual-motor-waterproof-silico", "/vibrators/10-mode-thrusting-dildo-vibrator"],
+    ["/vibrators/rabbit-thrusting-clitoral-licking-vibrator-in-lebanon-3-in-1", "/vibrators/3-in-1-tongue-licking-thrusting-vibrator-10-speeds-suction-g"],
+    ["/male-toys/mens-automatic-thrusting-masturbator-realistic-pocket-pussy", "/sex-toys/7-in-1-male-stroker-thrusting-rotating-vibrating-suction-lic"],
+    ["/male-toys/mens-automatic-thrusting-masturbator-realistic-pocket-pussy-", "/sex-toys/7-in-1-male-stroker-thrusting-rotating-vibrating-suction-lic"],
+    ["/sex-toys/double-ended-flexible-silicone-dildo-40cm-body-safe-silicone", "/dildos/realistic-double-ended-silicone-dildo-36cm"],
+    ["/sex-toys/premium-medical-silicone-realistic-dildo-ultra-soft", "/dildos/realcock-premium-realistic-dildo-in-lebanon-hyper-realistic"],
+    ["/sex-toys/rechargeable-rabbit-vibrator-thrusting-tapping-g-spot-massag", "/sex-toys/rabbit-dildo-vibrator-clitoral-g-spot-stimulator-9-vibration"],
+    ["/sex-toys/dr-hammer-realistic-thrusting-vibrating-dildo-11-inch-liquid", "/sex-toys/thrusting-heating-dildo-vibrator-with-remote-control-realist"],
+    ["/dildos/super-hight-quality-medical-dildo", "/dildos"],
+    ["/dildos/black-dildo-vibrtion", "/dildos"],
+    ["/sex-toys/pluser", "/sex-toys"],
+    ["/blog/advice/breaking-the-routine-ideas-to-revitalize-intimacy", "/blog/advice/ideas-to-revitalize-intimacy-lebanon"],
+    ["/ar/blog/advice/breaking-the-routine-ideas-to-revitalize-intimacy", "/ar/blog/advice/ideas-to-revitalize-intimacy-lebanon"],
+    ["/sex-toys/auxfun-thrusting-machine-6-attachments-adjustable-angles", "/sex-machines/auxfun-thrusting-machine-6-attachments-adjustable-angles"],
+    ["/sex-toys/bdsm-plush-leopard-handcuffs-set-adjustable-furry-wrist-ankl", "/bdsm/bdsm-plush-leopard-handcuffs-set-adjustable-furry-wrist-ankl"],
+    // Existing rule whose target was itself redirected to another category.
+    ["/male-toys/idouble-strap-on-harness-set-with-realistic-silicone-dildo", "/dildos/wearable-double-strap-on-set-realistic-silicone-massager-adj"],
+  ];
+  const nextRedirects = await nextConfig.redirects();
+  const sources = new Set(nextRedirects.map((rule) => rule.source));
+  for (const [source, destination] of moves) {
+    const vercel = vercelJson.redirects.find((rule) => rule.source === source);
+    assert.ok(vercel && vercel.statusCode === 301 && vercel.destination === `https://vexatoys.com${destination}`, `vercel.json ${source}`);
+    if (!source.includes("idouble")) {
+      const next = nextRedirects.find((rule) => rule.source === source);
+      assert.ok(next && next.permanent && next.destination === destination, `next.config ${source}`);
+    }
+    // No destination is itself a redirect source, or the chain would be two hops again.
+    assert.ok(!sources.has(destination), `${destination} must not redirect`);
+    assert.ok(!vercelJson.redirects.some((rule) => rule.source === destination), `${destination} must not redirect (vercel)`);
+  }
+  // Renamed products: the old slug still resolves to the product, in both catalogs.
+  const renamed = [
+    ["silicone-anal-plug-lebanon-smooth-beaded-plug-set", "silicone-anal-plug-set-smooth-and-beaded-design"],
+    ["3-piece-anal-plug-set-s-m-l-anal-plugs-in-lebanon", "3-piece-anal-plug-set"],
+    ["coocfan-realistic-giant-dildo-in-lebanon-dual-layer-silicone", "coocfan-dildo-lebanon-19-5cm"],
+    ["lip-style-clitoral-suction-licking-vibrating-stimulator", "lip-style-clitoral-stimulator-vibrator"],
+    ["2026-realistic-thrusting-silicone-vibrator-multi-speed-10-mo", "2026-upgraded-realistic-dildo-thrusting-intimate"],
+    ["stainless-steel-butt-plug-set-waterproof-metal-plug-with-pul", "stainless-steel-anal-plug-waterproof-metal-butt-plug-with-er"],
+  ];
+  for (const [oldSlug, newSlug] of renamed) {
+    assert.equal(SLUG_REMAPS[oldSlug], newSlug, `remap ${oldSlug}`);
+    const product = findProduct([{ id: "x", slug: newSlug, nameEn: "x", categorySlug: "sex-toys" }], oldSlug);
+    assert.ok(product, `findProduct ${oldSlug}`);
+    const fallback = findProduct(STATIC_PRODUCTS, oldSlug);
+    if (fallback) assert.equal(canonicalProductSlug(fallback), newSlug, `fallback ${oldSlug}`);
   }
 });
