@@ -3,6 +3,15 @@
 All notable changes to this project are documented here. The project follows
 [Semantic Versioning](https://semver.org/).
 
+## [1.8.8] - 2026-12-26
+
+### Search Console Pages report: the 404 and redirect lists re-checked
+
+- All 180 URLs behind the six "Why pages aren't indexed" reasons were fetched on 26 December. 18 still answered 404: products renamed since the summer (anal plug sets, the Coocfan dildo, the lip-style stimulator, the 2026 thrusting dildo, the stainless-steel plug), products no longer sold, one renamed blog post, and one existing rule whose target had itself been retired, so the old anal-plug URL chained into a 404. Each now 301s in one hop: renamed products to their new slug (also in `SLUG_REMAPS`, so the product route resolves the old slug), retired products to the nearest current product, three with no equivalent to their category, the blog post to `/blog/advice/ideas-to-revitalize-intimacy-lebanon` in both languages.
+- Two "Redirect error" URLs reached the canonical page in two hops (www to apex, then the product route's category correction) and the old iDouble harness rule pointed at a URL that itself redirected; all three now resolve in one hop.
+- Not code issues, recorded for the owner: the 48 "Page with redirect" URLs all 301 correctly (www host, `?category=` links, moved products) and drop out on their own; `/lubricants`, `/sex-machines` and `/poppers` are noindex by design while they hold fewer than three products (2, 1 and 2); "Discovered - currently not indexed" (73, mostly Arabic product pages and the lingerie range) and the 200-status "Crawled - currently not indexed" pages are Google's crawl queue and quality calls, not errors.
+- Tests in `tests/gsc-404-redirects.test.mjs`. Package 1.8.8. `CACHE_VERSION` unchanged.
+
 ## [1.8.6] - 2026-12-15
 
 ### Home page consolidation for "sex toys in Lebanon"

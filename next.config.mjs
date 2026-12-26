@@ -207,6 +207,120 @@ const nextConfig = {
         destination: '/ar/blog/tips/body-safe-sex-toys-materials-standards',
         permanent: true,
       },
+      // 1.8.8 (26 Dec 2026): Search Console "Not found (404)" and "Crawled - currently
+      // not indexed" lists re-checked; 18 old product and blog URLs still answered 404.
+      // Renamed products go to their new slug, retired ones to the nearest product or
+      // the category; two old-category URLs now reach the canonical URL in one hop.
+      {
+        source: '/sex-toys/silicone-anal-plug-lebanon-smooth-beaded-plug-set',
+        destination: '/sex-toys/silicone-anal-plug-set-smooth-and-beaded-design',
+        permanent: true,
+      },
+      {
+        source: '/sex-toys/3-piece-anal-plug-set-s-m-l-anal-plugs-in-lebanon',
+        destination: '/anal-toys/3-piece-anal-plug-set',
+        permanent: true,
+      },
+      {
+        source: '/dildos/coocfan-realistic-giant-dildo-in-lebanon-dual-layer-silicone',
+        destination: '/sex-toys/coocfan-dildo-lebanon-19-5cm',
+        permanent: true,
+      },
+      {
+        source: '/sex-toys/coocfan-realistic-giant-dildo-in-lebanon-dual-layer-silicone',
+        destination: '/sex-toys/coocfan-dildo-lebanon-19-5cm',
+        permanent: true,
+      },
+      {
+        source: '/sex-toys/lip-style-clitoral-suction-licking-vibrating-stimulator',
+        destination: '/sex-toys/lip-style-clitoral-stimulator-vibrator',
+        permanent: true,
+      },
+      {
+        source: '/sex-toys/2026-realistic-thrusting-silicone-vibrator-multi-speed-10-mo',
+        destination: '/sex-toys/2026-upgraded-realistic-dildo-thrusting-intimate',
+        permanent: true,
+      },
+      {
+        source: '/sex-toys/stainless-steel-butt-plug-set-waterproof-metal-plug-with-pul',
+        destination: '/sex-toys/stainless-steel-anal-plug-waterproof-metal-butt-plug-with-er',
+        permanent: true,
+      },
+      {
+        source: '/sex-toys/2-in-1-thrusting-dildo-vibrator-dual-motor-waterproof-silico',
+        destination: '/vibrators/10-mode-thrusting-dildo-vibrator',
+        permanent: true,
+      },
+      {
+        source: '/vibrators/rabbit-thrusting-clitoral-licking-vibrator-in-lebanon-3-in-1',
+        destination: '/vibrators/3-in-1-tongue-licking-thrusting-vibrator-10-speeds-suction-g',
+        permanent: true,
+      },
+      {
+        source: '/male-toys/mens-automatic-thrusting-masturbator-realistic-pocket-pussy',
+        destination: '/sex-toys/7-in-1-male-stroker-thrusting-rotating-vibrating-suction-lic',
+        permanent: true,
+      },
+      {
+        source: '/male-toys/mens-automatic-thrusting-masturbator-realistic-pocket-pussy-',
+        destination: '/sex-toys/7-in-1-male-stroker-thrusting-rotating-vibrating-suction-lic',
+        permanent: true,
+      },
+      {
+        source: '/sex-toys/double-ended-flexible-silicone-dildo-40cm-body-safe-silicone',
+        destination: '/dildos/realistic-double-ended-silicone-dildo-36cm',
+        permanent: true,
+      },
+      {
+        source: '/sex-toys/premium-medical-silicone-realistic-dildo-ultra-soft',
+        destination: '/dildos/realcock-premium-realistic-dildo-in-lebanon-hyper-realistic',
+        permanent: true,
+      },
+      {
+        source: '/sex-toys/rechargeable-rabbit-vibrator-thrusting-tapping-g-spot-massag',
+        destination: '/sex-toys/rabbit-dildo-vibrator-clitoral-g-spot-stimulator-9-vibration',
+        permanent: true,
+      },
+      {
+        source: '/sex-toys/dr-hammer-realistic-thrusting-vibrating-dildo-11-inch-liquid',
+        destination: '/sex-toys/thrusting-heating-dildo-vibrator-with-remote-control-realist',
+        permanent: true,
+      },
+      {
+        source: '/dildos/super-hight-quality-medical-dildo',
+        destination: '/dildos',
+        permanent: true,
+      },
+      {
+        source: '/dildos/black-dildo-vibrtion',
+        destination: '/dildos',
+        permanent: true,
+      },
+      {
+        source: '/sex-toys/pluser',
+        destination: '/sex-toys',
+        permanent: true,
+      },
+      {
+        source: '/blog/advice/breaking-the-routine-ideas-to-revitalize-intimacy',
+        destination: '/blog/advice/ideas-to-revitalize-intimacy-lebanon',
+        permanent: true,
+      },
+      {
+        source: '/ar/blog/advice/breaking-the-routine-ideas-to-revitalize-intimacy',
+        destination: '/ar/blog/advice/ideas-to-revitalize-intimacy-lebanon',
+        permanent: true,
+      },
+      {
+        source: '/sex-toys/auxfun-thrusting-machine-6-attachments-adjustable-angles',
+        destination: '/sex-machines/auxfun-thrusting-machine-6-attachments-adjustable-angles',
+        permanent: true,
+      },
+      {
+        source: '/sex-toys/bdsm-plush-leopard-handcuffs-set-adjustable-furry-wrist-ankl',
+        destination: '/bdsm/bdsm-plush-leopard-handcuffs-set-adjustable-furry-wrist-ankl',
+        permanent: true,
+      },
     ];
   },
   async headers() {
