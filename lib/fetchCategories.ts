@@ -52,5 +52,5 @@ async function readCategories(): Promise<PublicCategory[]> {
 }
 
 export const fetchCategoriesServer = unstable_cache(readCategories, [CACHE_KEYS.CATEGORIES], {
-  revalidate: 300, tags: [CACHE_TAGS.CATEGORIES],
+  revalidate: 1800, tags: [CACHE_TAGS.CATEGORIES],
 });

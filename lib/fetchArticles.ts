@@ -39,7 +39,7 @@ async function readArticles(): Promise<BlogPost[]> {
     endpoint.searchParams.set('limit', '1000');
     const response = await fetch(endpoint, {
       headers: { apikey: key },
-      next: { revalidate: 300 },   // cooperates with unstable_cache; avoids cache: 'no-store' conflict
+      next: { revalidate: 1800 },   // cooperates with unstable_cache; avoids cache: 'no-store' conflict
     });
     if (!response.ok) {
       console.error(`[fetchArticles] Supabase returned ${response.status} — returning empty list`);
@@ -64,7 +64,7 @@ async function readArticles(): Promise<BlogPost[]> {
 }
 
 export const fetchBlogPostsServer = unstable_cache(readArticles, [CACHE_KEYS.ARTICLES], {
-  revalidate: 300, tags: [CACHE_TAGS.ARTICLES],
+  revalidate: 1800, tags: [CACHE_TAGS.ARTICLES],
 });
 
 

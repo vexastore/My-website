@@ -3,6 +3,13 @@
 All notable changes to this project are documented here. The project follows
 [Semantic Versioning](https://semver.org/).
 
+## [1.8.9] - 2026-12-27
+
+### Data cache window raised from 5 to 30 minutes
+
+- Supabase usage on 27 December, the day the free plan's grace period ended: the 1.8.7 image route cut cached egress from 1.1-1.4 GB a day to 158 MB, but the uncached line (database and storage reads) stood at 4.64 of 5 GB with three days left in the cycle. Nearly all of it is the server re-reading the catalog, categories, articles, category editorial and per-product reviews every five minutes, since no `revalidateTag` exists and freshness rests on the TTL alone. Every one of those `unstable_cache` windows, the inner articles fetch, and the CDN `s-maxage` on `/api/products` (with `stale-while-revalidate` 3600) and `/api/articles` now use 1800 seconds. Database reads fall about six-fold; a catalog edit in the admin shows on the site within 30 minutes instead of 5. `/api/store-settings` keeps its 60 seconds so the ordering switch stays quick.
+- Test in `tests/products-api-cache.test.mjs` updated. Package 1.8.9. `CACHE_VERSION` unchanged: no cached data shape changed.
+
 ## [1.8.8] - 2026-12-26
 
 ### Search Console Pages report: the 404 and redirect lists re-checked

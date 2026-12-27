@@ -39,6 +39,6 @@ async function fetchEditorial(slug: string): Promise<CategoryEditorial | null> {
 }
 
 export const fetchCategoryEditorial = unstable_cache(fetchEditorial, [CACHE_KEYS.CATEGORY_EDITORIAL], {
-  revalidate: 300,
+  revalidate: 1800,
   tags: [CACHE_TAGS.CATEGORY_EDITORIAL],
 });

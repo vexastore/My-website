@@ -85,7 +85,7 @@ export async function fetchProductReviewsServer(productId: string): Promise<Prod
     () => fetchApprovedProductReviews(productId),
     [CACHE_KEYS.REVIEWS, productId],
     {
-      revalidate: 300,
+      revalidate: 1800,
       tags: [CACHE_TAGS.REVIEWS, `product-reviews-${productId}`],
     }
   );

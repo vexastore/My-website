@@ -11,12 +11,12 @@ import fs from 'node:fs';
 const route = fs.readFileSync(new URL('../app/api/products/route.ts', import.meta.url), 'utf8');
 const ctx = fs.readFileSync(new URL('../src/context/ShopContext.tsx', import.meta.url), 'utf8');
 
-test('products API is cacheable at the CDN for five minutes with stale-while-revalidate', () => {
+test('products API is cacheable at the CDN for 30 minutes with stale-while-revalidate', () => {
   const m = route.match(/const PRODUCTS_CACHE_CONTROL = '([^']+)'/);
   assert.ok(m, 'cache-control constant present');
   const directives = m[1].split(',').map(d => d.trim());
   assert.ok(directives.includes('public'));
-  assert.ok(directives.includes('s-maxage=300'), 'CDN keeps the response for 300 s, like the pages');
+  assert.ok(directives.includes('s-maxage=1800'), 'CDN keeps the response for 1800 s, like the pages (1.8.9)');
   assert.ok(directives.some(d => /^stale-while-revalidate=\d+$/.test(d)));
   const code = route.split('\n').filter(l => !l.trimStart().startsWith('//')).join('\n');
   assert.ok(!/no-store|no-cache|max-age=0|Pragma|Expires/.test(code), 'no anti-caching headers remain');

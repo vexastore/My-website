@@ -118,5 +118,5 @@ export async function fetchPublishedProducts(): Promise<Product[]> {
 
 // An unavailable database must never resurrect an archived product from static data.
 export const fetchProductsServer = unstable_cache(fetchPublishedProducts, [CACHE_KEYS.PRODUCTS], {
-  revalidate: 300, tags: [CACHE_TAGS.PRODUCTS],
+  revalidate: 1800, tags: [CACHE_TAGS.PRODUCTS],
 });
