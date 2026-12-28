@@ -3,6 +3,15 @@
 All notable changes to this project are documented here. The project follows
 [Semantic Versioning](https://semver.org/).
 
+## [1.8.10] - 2026-12-28
+
+### Blog articles answer 5xx, not 404, while Supabase is unreachable
+
+- On 28 December 2026 Supabase restricted the project (402 on every request) for the exceeded cached-egress quota. The article reader swallowed the 402, returned an empty list, and `unstable_cache` stored that list for 30 minutes; every blog article URL, English and Arabic, then rendered `notFound()` and Vercel cached the 404. 45 of the 70 article URLs were 404 by the evening, including pages that earn clicks. Google drops a URL that keeps answering 404; it keeps one that answers 5xx.
+- `lib/fetchArticles.ts`: a missing config, a non-2xx status or a network failure now throws `ArticlesUnavailableError` instead of returning `[]`. `unstable_cache` never stores a thrown error and keeps serving the last good list while a background refresh fails; with no good list the article, blog index and blog category pages answer 500 until the table is readable again. A second key part (`fail-loud`) retires the cache entry poisoned with the empty list.
+- `app/sitemap.ts` catches the error and leaves the article entries out, so the sitemap itself stays 200. `/api/articles` already answered 503 on failure.
+- Test `tests/articles-unavailable.test.mjs`. Package 1.8.10. `CACHE_VERSION` unchanged: the products, categories and editorial entries must survive this deploy, since the database cannot be re-read until the billing cycle resets on 30 December.
+
 ## [1.8.9] - 2026-12-27
 
 ### Data cache window raised from 5 to 30 minutes
