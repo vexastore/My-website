@@ -29,7 +29,10 @@ function bilingual(path: string, lastModified?: string): Entry[] {
 // Omit lastModified for authored pages without a trustworthy content timestamp.
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [products, categories, articles] = await Promise.all([
-    fetchProductsServer(), fetchCategoriesServer(), fetchBlogPostsServer(),
+    fetchProductsServer(), fetchCategoriesServer(),
+    // Articles unavailable (1.8.10): keep the sitemap serving the catalog and
+    // leave the article entries out until the table is readable again.
+    fetchBlogPostsServer().catch(() => []),
   ]);
   const knownCategories = new Set(CATEGORY_META.map(category => category.slug));
   const knownBlogCategories = new Set(BLOG_CATEGORIES.map(category => category.slug));
