@@ -5,7 +5,7 @@ import { ArrowLeft, ArrowRight, Banknote, Lock, Truck } from 'lucide-react';
 import { splitArabicHeroHeading, splitHeroHeading } from '../utils/heroHeading';
 
 interface HeroSectionProps {
-  /** Page heading, e.g. "Dildos in Lebanon | Vexa Toys" or "Sex Toys in Lebanon | Discreet Adult Toys". */
+  /** Page heading, e.g. "Dildos in Lebanon | Vexa Toys" or "Vexa Toys | Discreet Adult Store in Lebanon". */
   heading?: string;
   /** Homepage variant: intro copy, calls to action and reassurance chips. */
   isHome?: boolean;
@@ -15,7 +15,7 @@ interface HeroSectionProps {
 
 const HOME_COPY = {
   en: {
-    eyebrow: 'Discreet adult store, Lebanon',
+    eyebrow: 'Online store, Beirut. Delivery across Lebanon',
     intro:
       'Vexa Toys sells sex toys in Lebanon online: vibrators, dildos, couples toys, lingerie and more. Compare details and prices, then order with plain sealed packaging, same-day delivery in Beirut, delivery across Lebanon and cash on delivery.',
     primaryCta: 'Shop sex toys',
@@ -23,7 +23,7 @@ const HOME_COPY = {
     chips: ['Plain, sealed packaging', 'Delivery across Lebanon', 'Cash on delivery'],
   },
   ar: {
-    eyebrow: 'متجر سري للكبار في لبنان',
+    eyebrow: 'متجر إلكتروني من بيروت، توصيل إلى كل لبنان',
     intro:
       'فيكسا تويز متجر إلكتروني لبيع الألعاب الجنسية في لبنان: هزازات وديلدو وألعاب الأزواج ولانجري وأكثر. قارن التفاصيل والأسعار، ثم اطلب بتغليف عادي مغلق، توصيل في نفس اليوم في بيروت، وتوصيل إلى كل لبنان مع الدفع عند الاستلام.',
     primaryCta: 'تسوّق الألعاب الزوجية',
@@ -39,8 +39,8 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ heading, isHome = fals
   const isArabic = language === 'ar';
   const copy = isArabic ? HOME_COPY.ar : HOME_COPY.en;
   const heroHeading = isArabic
-    ? splitArabicHeroHeading(heading || 'ألعاب جنسية في لبنان | منتجات للكبار بسرية')
-    : splitHeroHeading(heading || 'Sex Toys in Lebanon | Discreet Adult Toys');
+    ? splitArabicHeroHeading(heading || 'فيكسا تويز | متجر سري للكبار في لبنان')
+    : splitHeroHeading(heading || 'Vexa Toys | Discreet Adult Store in Lebanon');
   const ArrowIcon = isArabic ? ArrowLeft : ArrowRight;
 
   return (

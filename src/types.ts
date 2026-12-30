@@ -79,6 +79,20 @@
     status: 'pending' | 'confirmed' | 'shipping' | 'delivered' | 'cancelled';
   }
 
+  /** A recent approved customer review, resolved against the catalogue for the homepage block (1.8.11). */
+  export interface HomeReview {
+    id: string;
+    author: string;
+    rating: number;
+    title?: string | null;
+    body: string;
+    verified: boolean;
+    createdAt: string;
+    productName: string;
+    productNameAr: string;
+    productHref: string;
+  }
+
   export interface AdviceArticle {
     id: string;
     title: string;

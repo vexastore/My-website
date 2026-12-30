@@ -61,7 +61,11 @@ export async function fetchApprovedProductReviews(productId: string): Promise<Pr
   }
 
   const rows = (await response.json()) as ReviewRow[];
-  return rows.map((row) => ({
+  return rows.map(mapReviewRow);
+}
+
+function mapReviewRow(row: ReviewRow): ProductReview {
+  return {
     id: row.id,
     productId: row.product_id,
     orderId: row.order_id,
@@ -72,8 +76,35 @@ export async function fetchApprovedProductReviews(productId: string): Promise<Pr
     locale: row.locale,
     verified: Boolean(row.verified_purchase),
     createdAt: row.created_at,
-  }));
+  };
 }
+
+/**
+ * The newest approved reviews across every product, for the homepage block
+ * (1.8.11). Same strict status filter as the per-product reader. Degrades to
+ * an empty list on failure: the homepage must never depend on this table.
+ */
+export async function fetchRecentApprovedReviews(limit = 6): Promise<ProductReview[]> {
+  const { url, key } = config();
+  const endpoint = new URL(`${url}/rest/v1/product_reviews`);
+  endpoint.searchParams.set('select', 'id,product_id,order_id,customer_name,rating,title,body,locale,verified_purchase,created_at,status');
+  endpoint.searchParams.set('status', 'eq.approved');
+  endpoint.searchParams.set('order', 'created_at.desc');
+  endpoint.searchParams.set('limit', String(limit));
+
+  const response = await fetch(endpoint, { headers: { apikey: key }, cache: 'no-store' });
+  if (!response.ok) return [];
+
+  const rows = (await response.json()) as ReviewRow[];
+  return rows.map(mapReviewRow);
+}
+
+/** Cached for the same 30-minute window as the other storefront data (1.8.9). */
+export const fetchRecentReviewsServer = unstable_cache(
+  () => fetchRecentApprovedReviews(6),
+  [CACHE_KEYS.REVIEWS, 'recent'],
+  { revalidate: 1800, tags: [CACHE_TAGS.REVIEWS] },
+);
 
 /**
  * Cached server fetch for approved product reviews, keyed by product ID and versioned cache tags.

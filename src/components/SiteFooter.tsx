@@ -1,6 +1,7 @@
 'use client';
 import React from 'react';
 import { useShop } from '../context/ShopContext';
+import { SOCIAL_PROFILES } from '@/lib/socialProfiles';
 
 const FOOTER_CATEGORIES = [
   { id: 'Adult Toys',        slug: 'adult-toys',        ar: 'كل منتجات الكبار',        en: 'Adult Toys Lebanon' },
@@ -75,7 +76,19 @@ export const SiteFooter: React.FC = () => {
             </p>
           </div>
 
-          {/* Verified contact only. Social icons return once real brand accounts exist. */}
+          {/* The store's own profiles (lib/socialProfiles.ts), the list the schema sameAs uses. about.me is identity-only. */}
+          <nav
+            aria-label={isArabic ? 'حسابات المتجر' : 'Store profiles'}
+            className="flex flex-wrap items-center justify-center gap-x-5 gap-y-2 text-xs font-semibold text-stone-400"
+          >
+            {SOCIAL_PROFILES.filter((profile) => profile.name !== 'about.me').map((profile) => (
+              <a key={profile.url} href={profile.url} target="_blank" rel="noopener noreferrer me" className="transition hover:text-white">
+                {profile.name}
+              </a>
+            ))}
+          </nav>
+
+          {/* Verified contact. */}
           <div className="flex flex-col items-center gap-5 sm:flex-row">
             <div className="flex flex-col items-center gap-1 text-center sm:items-start sm:text-start">
               <span className="text-[11px] font-semibold text-stone-400">{isArabic ? 'خدمة العملاء' : 'Customer care'}</span>

@@ -1,5 +1,8 @@
 import type { Metadata } from 'next';
 import { fetchProductsServer } from '@/lib/fetchProducts';
+import { fetchRecentReviewsServer } from '@/lib/productReviews';
+import { canonicalProductPath } from '@/lib/productSeo';
+import type { HomeReview } from '@/src/types';
 import { ShopApp } from '@/src/ShopApp';
 import type { StoreLocale } from '@/lib/storeLocaleShared';
 import { pageAlternates } from '@/lib/localePath';
@@ -11,16 +14,18 @@ const SITE_URL = 'https://vexatoys.com';
 
 /**
  * Homepage SEO. Focus query: "sex toys in Lebanon" (the exact phrase, with "in").
- * The title, description, H1 (see HeroSection) and intro copy all target it
- * naturally; the rest of the page is a real shopping journey, not keyword copy.
+ * The title, description and the hero intro name it; the H1 leads with the
+ * brand (1.8.11) because after the December 2026 paid-link episode every
+ * exact-match repetition on our own pages reads as part of that pattern. The
+ * rest of the page is a real shopping journey, not keyword copy.
  */
 const SEO_TITLE = 'Sex Toys in Lebanon | Discreet Adult Toys | Vexa Toys';
 const SEO_DESCRIPTION =
   'Shop sex toys in Lebanon at Vexa Toys. Explore vibrators, adult toys and lingerie with discreet packaging, delivery across Lebanon and cash on delivery.';
 
-/** Hero H1 lines, split on "|" by HeroSection: "SEX TOYS IN LEBANON" / "DISCREET ADULT TOYS". */
-const HERO_HEADING_EN = 'Sex Toys in Lebanon | Discreet Adult Toys';
-const HERO_HEADING_AR = 'ألعاب جنسية في لبنان | منتجات للكبار بسرية';
+/** Hero H1 lines, split on "|" by HeroSection: "VEXA TOYS" / "DISCREET ADULT STORE IN LEBANON". */
+const HERO_HEADING_EN = 'Vexa Toys | Discreet Adult Store in Lebanon';
+const HERO_HEADING_AR = 'فيكسا تويز | متجر سري للكبار في لبنان';
 
 export async function homeMetadata(locale: StoreLocale): Promise<Metadata> {
   const isAr = locale === 'ar';
@@ -86,6 +91,31 @@ export async function HomePage(locale: StoreLocale) {
   // for the grid, and the client refreshes the full catalog after hydration.
   const initialProducts = allProducts.map(toCardProduct);
 
+  // Newest approved customer reviews, resolved against the catalogue so each
+  // card can name and link its product. Optional: the page renders without them.
+  let homeReviews: HomeReview[] = [];
+  try {
+    const recent = await fetchRecentReviewsServer();
+    homeReviews = recent.flatMap((review) => {
+      const product = allProducts.find((item) => item.id === review.productId);
+      if (!product) return [];
+      return [{
+        id: review.id,
+        author: review.author,
+        rating: review.rating,
+        title: review.title ?? null,
+        body: review.body,
+        verified: review.verified,
+        createdAt: review.createdAt,
+        productName: product.nameEn || product.name,
+        productNameAr: product.name,
+        productHref: canonicalProductPath(product),
+      }];
+    });
+  } catch {
+    // Reviews are a trust signal, not a dependency.
+  }
+
   // FAQ structured data mirrors the FAQ section rendered on the page.
   const faqSchema = {
     '@context': 'https://schema.org',
@@ -123,6 +153,7 @@ export async function HomePage(locale: StoreLocale) {
         initialCategory=""
         initialView="shop"
         seoHeading={isAr ? HERO_HEADING_AR : HERO_HEADING_EN}
+        homeReviews={homeReviews}
       />
     </>
   );

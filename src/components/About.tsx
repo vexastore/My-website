@@ -5,8 +5,9 @@ import { ShieldCheck, Truck, Lock, Star, Heart, Package, Zap, CheckCircle2 } fro
 export const About: React.FC = () => {
   const { language, localizeHref } = useShop();
   const isArabic = language === 'ar';
-  // Contextual links in the story copy. The exact phrase "sex toys in Lebanon"
-  // links to the home page, which owns that query (1.7.4); category names link
+  // Contextual links in the story copy. Links to the home page use the brand
+  // name (1.8.11): after the December 2026 paid-link episode, exact-match
+  // anchors on our own pages read as part of that pattern. Category names link
   // to their category pages. /about must pass relevance on, not keep it.
   const storyLink = 'font-semibold text-white underline decoration-vexa-pink/60 underline-offset-4 transition hover:text-vexa-pink';
 
@@ -84,7 +85,7 @@ export const About: React.FC = () => {
             className="mt-8 inline-flex items-center gap-2 bg-vexa-pink hover:bg-white text-black font-black rounded-full px-8 py-3.5 text-xs uppercase tracking-[0.2em] transition active:scale-[0.98] shadow-lg shadow-vexa-pink/25"
           >
             <Zap size={14} />
-            {isArabic ? 'تصفح الألعاب الزوجية' : 'Browse sex toys in Lebanon'}
+            {isArabic ? 'تصفح متجر فيكسا تويز' : 'Browse the Vexa Toys shop'}
           </a>
         </div>
       </header>
@@ -140,9 +141,8 @@ export const About: React.FC = () => {
                   نحن نؤمن أن كل شخص يستحق الوصول إلى منتجات زوجية فاخرة وآمنة طبياً دون الخوف من الحكم أو الإحراج. لذلك نضمن أن كل طلب يصل في كرتون مغلق عادي، ودفع عند الاستلام، وخدمة دعم سرية.
                 </p>
                 <p>
-                  من بيروت إلى طرابلس، من صيدا إلى زحلة، نوصل لكل لبنان. تشكيلتنا الكاملة من{' '}
-                  <a href={localizeHref('/')} className={storyLink}>الألعاب الجنسية في لبنان</a>
-                  {' '}على الصفحة الرئيسية:{' '}
+                  من بيروت إلى طرابلس، من صيدا إلى زحلة، نوصل لكل لبنان. تشكيلتنا الكاملة على{' '}
+                  <a href={localizeHref('/')} className={storyLink}>الصفحة الرئيسية لفيكسا تويز</a>:{' '}
                   <a href={localizeHref('/vibrators')} className={storyLink}>الهزازات</a>،{' '}
                   <a href={localizeHref('/dildos')} className={storyLink}>الديلدو</a>،{' '}
                   <a href={localizeHref('/lingerie')} className={storyLink}>اللانجري</a>،{' '}
@@ -163,9 +163,8 @@ export const About: React.FC = () => {
                   We believe everyone deserves access to premium, body-safe adult products without fear of judgment or embarrassment. That's why we guarantee every order arrives in a plain sealed box, with cash on delivery, and a confidential support service.
                 </p>
                 <p>
-                  From Beirut to Tripoli, from Sidon to Zahle, we deliver across all of Lebanon. Our full range of{' '}
-                  <a href={localizeHref('/')} className={storyLink}>sex toys in Lebanon</a>
-                  {' '}is on the home page:{' '}
+                  From Beirut to Tripoli, from Sidon to Zahle, we deliver across all of Lebanon. Our full range is on the{' '}
+                  <a href={localizeHref('/')} className={storyLink}>Vexa Toys home page</a>:{' '}
                   <a href={localizeHref('/vibrators')} className={storyLink}>vibrators</a>,{' '}
                   <a href={localizeHref('/dildos')} className={storyLink}>dildos</a>,{' '}
                   <a href={localizeHref('/lingerie')} className={storyLink}>lingerie</a>,{' '}

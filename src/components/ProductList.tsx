@@ -4,6 +4,8 @@ import { ProductCard } from './ProductCard';
 import { HeroSection } from './HeroSection';
 import { CategoryShowcase } from './CategoryShowcase';
 import { AssuranceSection } from './AssuranceSection';
+import { WhoWeAreSection } from './WhoWeAreSection';
+import { HomeReviewsSection } from './HomeReviewsSection';
 import { BuyingGuideBanner } from './BuyingGuideBanner';
 import { FaqAccordion } from './FaqAccordion';
 import { ShoppingInfoSection } from './ShoppingInfoSection';
@@ -129,7 +131,7 @@ export const ProductList: React.FC = () => {
     : (isArabic ? 'كل الفئات' : 'All categories');
   const pageHeading = activeCategory
     ? getCategoryTitle(activeCategory, isArabic ? 'ar' : 'en')
-    : (seoHeading || (isArabic ? 'ألعاب جنسية في لبنان | منتجات للكبار بسرية' : 'Sex Toys in Lebanon | Discreet Adult Toys'));
+    : (seoHeading || (isArabic ? 'فيكسا تويز | متجر سري للكبار في لبنان' : 'Vexa Toys | Discreet Adult Store in Lebanon'));
 
   // Category routes get a page-specific hero sentence from the structured content.
   const currentCategorySlug = activeCategory
@@ -392,6 +394,8 @@ export const ProductList: React.FC = () => {
       {isHome ? (
         <>
           <AssuranceSection />
+          <WhoWeAreSection />
+          <HomeReviewsSection />
           <BuyingGuideBanner />
           <FaqAccordion />
           <ShoppingInfoSection />

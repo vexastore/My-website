@@ -6,11 +6,12 @@ import { splitHeroHeading } from '../src/utils/heroHeading.ts';
 
 const read = (path) => readFile(new URL(`../${path}`, import.meta.url), 'utf8');
 
-test('only the home page carries the "sex toys in Lebanon" heading', async () => {
+test('the home page title and intro carry "sex toys in Lebanon"; the H1 leads with the brand (1.8.11)', async () => {
   const home = await read('src/routes/home.tsx');
   const hero = await read('src/components/HeroSection.tsx');
 
-  assert.match(home, /HERO_HEADING_EN = 'Sex Toys in Lebanon \| Discreet Adult Toys'/);
+  assert.match(home, /SEO_TITLE = 'Sex Toys in Lebanon \| Discreet Adult Toys \| Vexa Toys'/);
+  assert.match(home, /HERO_HEADING_EN = 'Vexa Toys \| Discreet Adult Store in Lebanon'/);
   // The hero intro names the exact query in its first sentence.
   assert.match(hero, /'Vexa Toys sells sex toys in Lebanon online:/);
 
@@ -26,7 +27,7 @@ test('internal links with the target anchor point at the home page', async () =>
   const quiz = await read('src/routes/quiz.tsx');
   const footer = await read('src/components/SiteFooter.tsx');
 
-  assert.match(about, /href=\{localizeHref\('\/'\)\}[\s\S]{0,400}Browse sex toys in Lebanon/);
+  assert.match(about, /href=\{localizeHref\('\/'\)\}[\s\S]{0,400}Browse the Vexa Toys shop/);
   assert.match(quiz, /localizePath\('\/', locale\)[^\n]*Sex Toys in Lebanon/);
   assert.match(footer, /href=\{localizeHref\('\/'\)\}[\s\S]*Sex toys in Lebanon, delivered discreetly/);
   assert.match(footer, /Delivery across all Lebanon, cash on delivery/);
@@ -89,8 +90,8 @@ test('the exact phrase points at the home page from every footer and from /about
   assert.ok(footer.lastIndexOf("href={localizeHref('/')}", i) > 0, 'that anchor links to the home page');
   assert.ok(footer.includes("'الألعاب الجنسية في لبنان بتوصيل سري'"), 'Arabic footer anchor carries the Arabic phrase');
   const about = await read('src/components/About.tsx');
-  const j = about.indexOf("'Browse sex toys in Lebanon'");
-  assert.ok(j > 0 && about.lastIndexOf("href={localizeHref('/')}", j) > 0, '/about sends the phrase to the home page');
+  const j = about.indexOf("'Browse the Vexa Toys shop'");
+  assert.ok(j > 0 && about.lastIndexOf("href={localizeHref('/')}", j) > 0, '/about sends its call to action to the home page');
   const info = await read('src/components/ShoppingInfoSection.tsx');
   assert.ok(info.includes("'Buying sex toys in Lebanon: what to know before ordering'"), 'home-only info heading names the query');
   const list = await read('src/components/ProductList.tsx');
