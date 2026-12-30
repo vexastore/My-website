@@ -5,6 +5,7 @@ import { AppContent } from './App';
 import { Product } from './types';
 import type { StoreLocale } from '@/lib/storeLocaleShared';
 import type { CategoryEditorial } from './utils/category-editorial';
+import type { HomeReview } from './types';
 
 interface ShopAppProps {
   initialProducts?: Product[];
@@ -15,6 +16,8 @@ interface ShopAppProps {
   seoHeading?: string;
   /** Supabase category guide + FAQs for the current category route. */
   categoryEditorial?: CategoryEditorial | null;
+  /** Newest approved customer reviews for the homepage block. */
+  homeReviews?: HomeReview[];
   initialLocale?: StoreLocale;
   seoContent?: React.ReactNode;
 }
@@ -27,6 +30,7 @@ export function ShopApp({
   initialProductSlug,
   seoHeading,
   categoryEditorial,
+  homeReviews,
   initialLocale,
   seoContent,
 }: ShopAppProps) {
@@ -39,6 +43,7 @@ export function ShopApp({
       initialProductSlug={initialProductSlug}
       seoHeading={seoHeading}
       categoryEditorial={categoryEditorial}
+      homeReviews={homeReviews}
       initialLocale={initialLocale}
     >
       <AppContent seoContent={seoContent} />

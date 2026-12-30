@@ -9,7 +9,7 @@ test('homepage targets "sex toys lebanon" with one title, description and hero h
 
   assert.match(home, /SEO_TITLE = 'Sex Toys in Lebanon \| Discreet Adult Toys \| Vexa Toys'/);
   assert.match(home, /Shop sex toys in Lebanon at Vexa Toys\./);
-  assert.match(home, /HERO_HEADING_EN = 'Sex Toys in Lebanon \| Discreet Adult Toys'/);
+  assert.match(home, /HERO_HEADING_EN = 'Vexa Toys \| Discreet Adult Store in Lebanon'/);
   assert.match(home, /title: \{ absolute: title \}/);
   assert.match(home, /pageAlternates\('\/', locale\)/);
   // The homepage ships lightweight cards, not the full catalog, and no appended SEO layer.
@@ -22,7 +22,7 @@ test('shared catalog hero splits a page-specific heading into two lines', async 
   const productList = await read('src/components/ProductList.tsx');
 
   assert.match(hero, /interface HeroSectionProps[\s\S]*heading\?: string/);
-  assert.match(hero, /splitHeroHeading\(heading \|\| 'Sex Toys in Lebanon \| Discreet Adult Toys'\)/);
+  assert.match(hero, /splitHeroHeading\(heading \|\| 'Vexa Toys \| Discreet Adult Store in Lebanon'\)/);
   assert.match(hero, /<h1[\s\S]*aria-label=\{\[heroHeading\.primary, heroHeading\.secondary\]/);
   assert.match(productList, /activeCategory[\s\S]*getCategoryTitle\(activeCategory/);
   assert.match(productList, /<HeroSection[\s\S]*?heading=\{pageHeading\}[\s\S]*?isHome=\{isHome\}[\s\S]*?\/>/);
@@ -64,12 +64,13 @@ test('about route keeps one primary page heading for sitemap-wide SEO validation
   assert.match(about, /<\/h1>/);
 });
 
-test('about story passes "sex toys in Lebanon" to the home page and makes no product-count claim', async () => {
+test('about story links the home page by brand name and makes no product-count claim', async () => {
   const about = await read('src/components/About.tsx');
 
-  // Exact-phrase anchors to the home page in both languages, inside the story copy.
-  assert.match(about, /<a href=\{localizeHref\('\/'\)\} className=\{storyLink\}>sex toys in Lebanon<\/a>/);
-  assert.match(about, /<a href=\{localizeHref\('\/'\)\} className=\{storyLink\}>الألعاب الجنسية في لبنان<\/a>/);
+  // Brand-name anchors to the home page in both languages, inside the story copy (1.8.11).
+  assert.match(about, /<a href=\{localizeHref\('\/'\)\} className=\{storyLink\}>Vexa Toys home page<\/a>/);
+  assert.match(about, /<a href=\{localizeHref\('\/'\)\} className=\{storyLink\}>الصفحة الرئيسية لفيكسا تويز<\/a>/);
+  assert.doesNotMatch(about, /className=\{storyLink\}>sex toys in Lebanon<\/a>/, 'no exact-match anchor to the home page');
   // Category names link to their own pages.
   for (const slug of ['vibrators', 'dildos', 'lingerie', 'bdsm', 'male-toys']) {
     assert.match(about, new RegExp(`localizeHref\\('/${slug}'\\)`), slug);

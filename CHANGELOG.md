@@ -3,6 +3,18 @@
 All notable changes to this project are documented here. The project follows
 [Semantic Versioning](https://semver.org/).
 
+## [1.8.11] - 2026-12-30
+
+### The homepage speaks as a brand
+
+- Follow-up to the head-term audit of 28 December (`docs/head-term-audit-2026-12-28.md`): our pages were never thin, but after 305 bought links with the exact phrase as anchor, every repetition of "sex toys in Lebanon" on our own pages reads as part of that pattern, and the About page outranked the homepage for the store's own queries because it was the only page that said who we are.
+- Hero H1 is now "Vexa Toys | Discreet Adult Store in Lebanon" (Arabic "فيكسا تويز | متجر سري للكبار في لبنان"); the title tag, meta description and the first intro sentence still carry the exact phrase. The eyebrow names Beirut and delivery across Lebanon instead of repeating the H1.
+- New homepage block "Who we are" (`src/components/WhoWeAreSection.tsx`): what the store is, where it operates, how an order is handled, with the same facts as the delivery, returns and privacy pages. No founder names, dates or counts until the owner supplies them.
+- New homepage block "What customers say" (`src/components/HomeReviewsSection.tsx`): the newest approved product reviews, each linked to its product, with a verified-purchase badge only when the order is on record. Read by `fetchRecentReviewsServer` in `lib/productReviews.ts` (status `approved` only, 30-minute cache keyed `[REVIEWS, 'recent']`), resolved against the catalogue in `src/routes/home.tsx` and passed through `ShopApp` and the shop context. Renders nothing when there are no reviews.
+- Footer lists the store's own profiles (Facebook, Instagram, TikTok, Pinterest) from `lib/socialProfiles.ts`, the same list the schema `sameAs` uses, so the pages Google already ties to the entity are reachable from every page.
+- About page: the call to action and the story link to the homepage now say "Browse the Vexa Toys shop" and "Vexa Toys home page" instead of the exact phrase. The sextoysinlebanon.com paragraph is untouched pending the owner's decision.
+- Tests updated (`tests/local-seo-signals.test.mjs`, `tests/homepage-seo-priority.test.mjs`) and added (`tests/homepage-brand-signals.test.mjs`). Package 1.8.11. `CACHE_VERSION` unchanged: the reviews block uses a new key part and no cached shape changed.
+
 ## [1.8.10] - 2026-12-28
 
 ### Blog articles answer 5xx, not 404, while Supabase is unreachable

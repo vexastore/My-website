@@ -1,6 +1,6 @@
 'use client';
 import React, { createContext, useContext, useState, useEffect, useRef, useCallback } from 'react';
-import { Product, CartItem, Order, CustomerInfo, AdviceArticle } from '../types';
+import { Product, CartItem, Order, CustomerInfo, AdviceArticle, HomeReview } from '../types';
 import { loadArCache, translateProducts, ArTranslation } from '../utils/translate';
 import { cartItemKey, cartSubtotal } from '../utils/pricing';
 import { isStorefrontReference, mergeOrderStatuses } from '../utils/order-status';
@@ -30,6 +30,8 @@ interface ShopContextType {
   seoHeading?: string;
   /** Category guide + FAQs from Supabase for the current category route, when the page fetched one. */
   categoryEditorial?: CategoryEditorial | null;
+  /** Newest approved customer reviews, homepage only. */
+  homeReviews?: HomeReview[];
   searchQuery: string;
   is18PlusVerified: boolean;
   isProductsLoading: boolean;
@@ -130,8 +132,9 @@ export const ShopProvider: React.FC<{
   initialProductSlug?: string;
   seoHeading?: string;
   categoryEditorial?: CategoryEditorial | null;
+  homeReviews?: HomeReview[];
   initialLocale?: StoreLocale;
-}> = ({ children, initialProducts, initialCategory, initialCategorySlug, initialView: initialViewProp, initialProductSlug, seoHeading, categoryEditorial, initialLocale = 'en' }) => {
+}> = ({ children, initialProducts, initialCategory, initialCategorySlug, initialView: initialViewProp, initialProductSlug, seoHeading, categoryEditorial, homeReviews, initialLocale = 'en' }) => {
   const router = useRouter();
   const [products, setProducts] = useState<Product[]>(initialProducts || []);
   const [cart, setCart] = useState<CartItem[]>([]);
@@ -672,7 +675,7 @@ export const ShopProvider: React.FC<{
       value={{
         language, products, cart, orders, orderStatusSync, refreshOrderStatuses, currentView, selectedArticle,
         activeCategory, initialCategorySlug, searchQuery, is18PlusVerified, isProductsLoading, arTranslations,
-        seoHeading, categoryEditorial,
+        seoHeading, categoryEditorial, homeReviews,
         setProducts, setLanguage, toggleLanguage, localizeHref, setView, setSelectedArticle,
         setActiveCategory: navigateToCategoryFn, setSearchQuery, verifyAge, addToCart, removeFromCart,
         updateCartQuantity, clearCart, placeOrder, deleteOrder,
