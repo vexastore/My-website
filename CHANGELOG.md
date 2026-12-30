@@ -11,6 +11,7 @@ All notable changes to this project are documented here. The project follows
 - `lib/fetchArticles.ts`: a missing config, a non-2xx status or a network failure now throws `ArticlesUnavailableError` instead of returning `[]`. `unstable_cache` never stores a thrown error and keeps serving the last good list while a background refresh fails; with no good list the article, blog index and blog category pages answer 500 until the table is readable again. A second key part (`fail-loud`) retires the cache entry poisoned with the empty list.
 - `app/sitemap.ts` catches the error and leaves the article entries out, so the sitemap itself stays 200. `/api/articles` already answered 503 on failure.
 - Test `tests/articles-unavailable.test.mjs`. Package 1.8.10. `CACHE_VERSION` unchanged: the products, categories and editorial entries must survive this deploy, since the database cannot be re-read until the billing cycle resets on 30 December.
+- Deploy note: the merge on 28 December did not go live. `next build` reads the catalogue from Supabase while collecting page data (`productStaticParams`), and the 402 failed the build before any page was rendered, so production stayed on 1.8.9. Redeployed on 30 December once the billing cycle reset and Supabase answered 200 again. Lesson: the site cannot be deployed while Supabase is unreachable.
 
 ## [1.8.9] - 2026-12-27
 
